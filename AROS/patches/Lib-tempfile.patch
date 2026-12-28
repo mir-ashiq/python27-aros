@@ -1,0 +1,21 @@
+--- Lib/tempfile.py	2020-04-19 21:13:39.000000000 +0000
++++ Lib/tempfile.py	2026-12-28 04:26:57.174844850 +0000
+@@ -31,6 +31,7 @@
+ 
+ import io as _io
+ import os as _os
++import sys as _sys
+ import errno as _errno
+ from random import Random as _Random
+ 
+@@ -162,6 +163,10 @@
+         if dirname: dirlist.append(dirname)
+     elif _os.name == 'nt':
+         dirlist.extend([ r'c:\temp', r'c:\tmp', r'\temp', r'\tmp' ])
++    elif _os.name == 'posix' and 'aros' in _sys.platform:
++        # AmigaDOS has no /tmp; its standard temporary volume is T:
++        # (assigned to RAM:T at boot).  RAM: is a further fallback.
++        dirlist.extend([ 'T:', 'RAM:' ])
+     else:
+         dirlist.extend([ '/tmp', '/var/tmp', '/usr/tmp' ])
+ 

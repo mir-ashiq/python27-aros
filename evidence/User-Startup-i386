@@ -1,0 +1,23 @@
+; --- Python 2.7.18 AROS port verification (i386 FINAL BATCH v2) ---
+Echo "PY386-FINAL: starting AROSTCP network stack"
+Run >NIL: QUIET SYS:System/Network/AROSTCP/C/AROSTCP
+WaitForPort AROSTCP
+Echo "PY386-FINAL: stack started"
+
+Copy PYDISK:Python/Lib RAM:Lib ALL QUIET >NIL:
+Setenv PYTHONHOME RAM:
+Setenv TMPDIR RAM:T
+CD RAM:
+Echo "PY386-FINAL: staged"
+
+PYDISK:Python/python -B -c "print 'FULL-STARTUP-OK'; import sys; print 'SITE-IMPORTED', 'site' in sys.modules; import os; print 'CWD', os.getcwd(); print 'OS-NAME', os.name; print 'PREFIX', sys.prefix; import socket; print 'SOCKET-OK', socket.AF_INET, socket.SOCK_STREAM" >RAM:st386.log
+Echo "PY386-FINAL: [1] done"
+
+Assign "PYWORK:" "RAM:"
+PYDISK:Python/python -B PYDISK:Python/autorun.py >RAM:autorun386.log
+Echo "PY386-FINAL: [2] done"
+
+Copy RAM:st386.log PYDISK:st386.log
+Copy RAM:autorun386.log PYDISK:autorun386.log
+Copy RAM:py-verify.log PYDISK:py-verify-i386.log
+Echo "PY386-FINAL: logs copied"

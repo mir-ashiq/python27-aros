@@ -1,0 +1,102 @@
+# Setup.aros -- static extension modules for the AROS port of Python 2.7.18
+#
+# AROS has no dlopen() (the ELF used for native executables does not
+# support dynamic loading of shared objects the way hosted Unices do),
+# so every extension module that ships with this port is compiled and
+# linked statically into the `python` executable. The module table that
+# goes with this file is Modules/config-aros.c; AROS/Makefile.aros drives
+# the build and AROS/build-aros.sh wraps it.
+#
+# The list is deliberately conservative: every module below was compiled
+# and linked with both i386-aros (ABIv0) and x86_64-aros (ABIv11)
+# cross toolchains. Modules that need OS facilities AROS does not have
+# (mmap, SSL, curses, Tcl/Tk, dbm, oss audio, ctypes/libffi) are
+# omitted on purpose -- see TEST_REPORT.md for the full skip analysis.
+#
+# Format: module-name  source-files...
+
+# --- core system modules (always present on POSIX Pythons) -----------
+
+posix       posixmodule.c
+errno       errnomodule.c
+signal      signalmodule.c
+time        timemodule.c
+thread      threadmodule.c
+
+# --- user / group databases (AROS posixc usergroup support) ----------
+
+pwd         pwdmodule.c
+grp         grpmodule.c
+
+# --- core language services ------------------------------------------
+
+_sre        _sre.c
+_codecs     _codecsmodule.c
+_symtable   symtablemodule.c
+_weakref    _weakref.c
+zipimport   zipimport.c
+
+# --- data types ------------------------------------------------------
+
+array       arraymodule.c
+_struct     _struct.c
+_collections _collectionsmodule.c
+itertools   itertoolsmodule.c
+operator    operator.c
+strop       stropmodule.c
+cPickle     cPickle.c
+cStringIO    cStringIO.c
+_random     _randommodule.c
+_bisect     _bisectmodule.c
+_heapq      _heapqmodule.c
+_functools  _functoolsmodule.c
+datetime    datetimemodule.c
+binascii    binascii.c
+unicodedata unicodedata.c
+
+# --- new-I/O backport ------------------------------------------------
+
+_io         _io/_iomodule.c \
+            _io/bufferedio.c _io/bytesio.c _io/fileio.c \
+            _io/iobase.c _io/stringio.c _io/textio.c
+
+# --- math (needs -lm) ------------------------------------------------
+
+math        mathmodule.c _math.c
+cmath       cmathmodule.c _math.c
+
+# --- string / serialization / misc -----------------------------------
+
+_csv        _csv.c
+_json       _json.c
+parser      parsermodule.c
+_lsprof     _lsprof.c rotatingtree.c
+_testcapi   _testcapimodule.c
+
+# --- hashes ----------------------------------------------------------
+
+_md5        md5.c md5module.c
+_sha        shamodule.c
+_sha256     sha256module.c
+_sha512     sha512module.c
+
+# --- OS-bound modules (AROS paths) -----------------------------------
+
+# select: AROS select() is bsdsocket.library's WaitSelect, valid on
+# socket descriptors only; the module is patched to open the library.
+select      selectmodule.c
+
+# sockets: bsdsocket.library inline stubs via SocketBase (aros glue);
+# getaddrinfo/getnameinfo/inet_pton available through the RS_* variants.
+_socket     socketmodule.c
+
+fcntl       fcntlmodule.c
+termios     termios.c
+
+# --- zlib: AROS SDK provides libz -------------------------------------
+
+zlib        zlibmodule.c
+
+# --- AROS integration ------------------------------------------------
+
+aros        arosmodule.c

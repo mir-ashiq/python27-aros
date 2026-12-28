@@ -1,0 +1,70 @@
+# Copyright (C) 2026, The AROS Development Team. All rights reserved.
+#
+# Python 2.7.18 for native AROS -- contrib integration (mmakefile.src).
+#
+# Layout in the contrib tree:
+#   development/python27/            <- this file's directory
+#     AROS/pyconfig-aros.h           <- hand-written pyconfig (both arches)
+#     AROS/Setup.aros                <- static module list
+#     AROS/Makefile.aros             <- the actual build description
+#     AROS/patches/*.patch           <- the 17 __AROS__-guarded source patches
+#     Modules/config-aros.c          <- static module table (mirrors Setup.aros)
+#     Modules/arosmodule.c           <- 'aros' integration module
+#     Modules/arosglue.c + aros_glue.h <- bsdsocket.library glue
+#     (remaining files: pristine CPython 2.7.18 + the 17 applied patches)
+#
+# Build model: CPython 2.7 has no usable cross-configure, so this port does
+# NOT use %fetch_and_build/autoconf.  Everything is compiled statically into
+# one 'python' executable by AROS/Makefile.aros; the module list is frozen
+# in Modules/config-aros.c (mirror of AROS/Setup.aros).  Design decisions
+# match the Python 3 AROS ports in development/python (no fork, static
+# modules), except that _socket IS built here: our socket module talks to
+# bsdsocket.library through inline stubs only, so its absence at runtime
+# degrades to a clean ImportError instead of a link-time auto-open crash.
+
+include $(SRCDIR)/config/aros-contrib.cfg
+
+PYTHON_VERSION := 2.7.18
+PYTHON_DIR     := development/python27
+
+# Destination of the installed runtime (Development/Python27 in the SDK tree)
+PYTHONDEST     := $(AROS_DEVELOPER)/Python27
+
+# The interpreter build needs the AROS cross compiler of the build's target
+# (i386-aros ABIv0 or x86_64-aros ABIv11); inside an AROS contrib build
+# $(CC) already IS that compiler, and the compiler's default (sys-root)
+# include paths resolve the SDK headers, so AROS_SDK is left empty and no
+# --sysroot is passed.
+#
+# zlib is linked against the tree's own static z linklib
+# (workbench/libs/z, %build_linklib libname=z.static -> libz.static.a).
+# Deliberately NOT libz.a: that one is the z.library-opening module
+# linklib and would drag a runtime library dependency into a fully
+# static executable.
+
+#MM- contrib-development : development-python27
+#MM development-python27 : development-python27-prepare linklibs-z-static
+
+#MM
+development-python27-prepare :
+	%mkdirs_q $(PYTHONDEST)
+	$(CP) $(SRCDIR)/$(CURDIR)/AROS/pyconfig-aros.h $(SRCDIR)/$(CURDIR)/Include/pyconfig.h
+
+#MM
+development-python27 : development-python27-prepare
+	$(NOISE)$(MAKE) -C $(SRCDIR)/$(CURDIR) -f AROS/Makefile.aros \
+	    TARGET="$(AROS_TARGET_CPU)-aros" \
+	    AROS_CC="$(CC)" \
+	    AROS_SDK="" \
+	    ZLIB_LIB="$(AROS_LIB)/libz.static.a" \
+	    PYTHONDEST="$(PYTHONDEST)" build-contrib
+
+#MM
+development-python27-install : development-python27
+	%mkdirs_q $(PYTHONDEST)
+	$(CP) $(SRCDIR)/$(CURDIR)/build-$(AROS_TARGET_CPU)-aros/python $(PYTHONDEST)/python
+	$(CP) $(SRCDIR)/$(CURDIR)/README-AROS.md $(PYTHONDEST)/README-AROS
+	%copy_dir_recursive mmake=development-python27-lib \
+	    dst=$(PYTHONDEST)/Lib src=Lib
+
+%common

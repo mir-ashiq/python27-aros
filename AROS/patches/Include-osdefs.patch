@@ -1,0 +1,15 @@
+--- Include/osdefs.h	2020-04-19 21:13:39.000000000 +0000
++++ Include/osdefs.h	2026-12-27 00:12:28.347422863 +0000
+@@ -29,6 +29,12 @@
+ #define DELIM ','
+ #endif
+ 
++#ifdef __AROS__
++/* Amiga-style paths carry the volume prefix in the path itself
++   ("VOL:dir/file"), so ':' cannot double as the search-path delimiter. */
++#define DELIM ';'
++#endif
++
+ 
+ /* Filename separator */
+ #ifndef SEP

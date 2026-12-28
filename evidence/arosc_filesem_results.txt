@@ -1,0 +1,31 @@
+== AROSC POSIX file-permission semantics (defect hunt) ==
+
+[1] open(O_CREAT, mode) -> stat() round-trip (umask=0):
+    mode       SetProt?       stat mode      verdict
+    0400       NO (gate)      0400           BUG (B1: no-write mode dropped)
+    0600       yes            0600           OK
+    0644       yes            0644           OK
+    0666       yes            0666           OK
+    0700       yes            0700           OK
+    0444       NO (gate)      0444           BUG (B1: no-write mode dropped)
+    0755       yes            0755           OK
+    0777       yes            0777           OK
+
+[2] chmod() -> stat() round-trip (direct SetProtection):
+    chmod(0400) -> stat 0400  OK
+    chmod(0600) -> stat 0600  OK
+    chmod(0644) -> stat 0644  OK
+    chmod(0666) -> stat 0666  OK
+    chmod(0700) -> stat 0700  OK
+    chmod(0444) -> stat 0444  OK
+    chmod(0755) -> stat 0755  OK
+    chmod(0777) -> stat 0777  OK
+
+[3] umask filtering in the O_CREAT gate (umask=022, mode=0666):
+    POSIX expectation : 0644
+    AROS stat result  : 0644   OK
+
+[4] default file (no chmod, AmigaDOS protection 0):
+    stat reports      : 0700 (B3: x-bits appear; POSIX default is 0600/0666)
+
+== FAILURE FAMILY B REPRODUCED == (3 defects/mismatches)

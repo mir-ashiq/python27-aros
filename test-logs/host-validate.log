@@ -1,0 +1,218 @@
+configure: WARNING:
+
+  By default, distutils will build C++ extension modules with "g++".
+  If this is not intended, then set CXX on the configure command line.
+  
+../Python/ast.c: In function ‘ast_for_import_stmt’:
+../Python/ast.c:2624:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2624 |             if (!import_alias)
+      |             ^~
+In file included from ../Include/Python-ast.h:3,
+                 from ../Python/ast.c:7:
+../Include/asdl.h:42:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   42 | #define asdl_seq_SET(S, I, V) (S)->elements[I] = (V)
+      |                               ^
+../Python/ast.c:2626:17: note: in expansion of macro ‘asdl_seq_SET’
+ 2626 |                 asdl_seq_SET(aliases, 0, import_alias);
+      |                 ^~~~~~~~~~~~
+../Python/ast.c:2631:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2631 |                 if (!import_alias)
+      |                 ^~
+../Include/asdl.h:42:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   42 | #define asdl_seq_SET(S, I, V) (S)->elements[I] = (V)
+      |                               ^
+../Python/ast.c:2633:21: note: in expansion of macro ‘asdl_seq_SET’
+ 2633 |                     asdl_seq_SET(aliases, i / 2, import_alias);
+      |                     ^~~~~~~~~~~~
+../Modules/signalmodule.c: In function ‘signal_siginterrupt’:
+../Modules/signalmodule.c:395:5: warning: ‘siginterrupt’ is deprecated: Use sigaction with SA_RESTART instead [-Wdeprecated-declarations]
+  395 |     if (siginterrupt(sig_num, flag)<0) {
+      |     ^~
+In file included from ../Modules/signalmodule.c:17:
+/usr/include/signal.h:324:12: note: declared here
+  324 | extern int siginterrupt (int __sig, int __interrupt) __THROW
+      |            ^~~~~~~~~~~~
+/usr/bin/ld: libpython2.7.a(posixmodule.o): in function `posix_tempnam':
+/home/z/my-project/work/hostval2/repo-build/build-host/../Modules/posixmodule.c:7621:(.text+0x9d4): warning: the use of `tempnam' is dangerous, better use `mkstemp'
+/usr/bin/ld: libpython2.7.a(posixmodule.o): in function `posix_tmpnam':
+/home/z/my-project/work/hostval2/repo-build/build-host/../Modules/posixmodule.c:7674:(.text+0x8df): warning: the use of `tmpnam_r' is dangerous, better use `mkstemp'
+/home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c: In function ‘floattime’:
+/home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c:1019:9: warning: ‘ftime’ is deprecated: Use gettimeofday or clock_gettime instead [-Wdeprecated-declarations]
+ 1019 |         ftime(&t);
+      |         ^~~~~
+In file included from /home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c:31:
+/usr/include/x86_64-linux-gnu/sys/timeb.h:29:12: note: declared here
+   29 | extern int ftime (struct timeb *__timebuf)
+      |            ^~~~~
+/home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c: In function ‘floattime’:
+/home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c:1019:9: warning: ‘ftime’ is deprecated: Use gettimeofday or clock_gettime instead [-Wdeprecated-declarations]
+ 1019 |         ftime(&t);
+      |         ^~~~~
+In file included from /home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c:31:
+/usr/include/x86_64-linux-gnu/sys/timeb.h:29:12: note: declared here
+   29 | extern int ftime (struct timeb *__timebuf)
+      |            ^~~~~
+/home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c: In function ‘floattime’:
+/home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c:1019:9: warning: ‘ftime’ is deprecated: Use gettimeofday or clock_gettime instead [-Wdeprecated-declarations]
+ 1019 |         ftime(&t);
+      |         ^~~~~
+In file included from /home/z/my-project/work/hostval2/repo-build/Modules/timemodule.c:31:
+/usr/include/x86_64-linux-gnu/sys/timeb.h:29:12: note: declared here
+   29 | extern int ftime (struct timeb *__timebuf)
+      |            ^~~~~
+In file included from /home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok.c:55:
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok_ns.c: In function ‘findEncodingNS’:
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok.h:272:10: warning: ‘buf’ may be used uninitialized [-Wmaybe-uninitialized]
+  272 |   (((enc)->utf8Convert)(enc, fromP, fromLim, toP, toLim))
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok_ns.c:95:3: note: in expansion of macro ‘XmlUtf8Convert’
+   95 |   XmlUtf8Convert(enc, &ptr, end, &p, p + ENCODING_MAX - 1);
+      |   ^~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok.h:272:10: note: by argument 5 of type ‘const char *’ to ‘enum XML_Convert_Result(const ENCODING *, const char **, const char *, char **, const char *)’ {aka ‘enum XML_Convert_Result(const struct encoding *, const char **, const char *, char **, const char *)’}
+  272 |   (((enc)->utf8Convert)(enc, fromP, fromLim, toP, toLim))
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok_ns.c:95:3: note: in expansion of macro ‘XmlUtf8Convert’
+   95 |   XmlUtf8Convert(enc, &ptr, end, &p, p + ENCODING_MAX - 1);
+      |   ^~~~~~~~~~~~~~
+In file included from /home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok.c:1657:
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok_ns.c:92:8: note: ‘buf’ declared here
+   92 |   char buf[ENCODING_MAX];
+      |        ^~~
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok_ns.c: In function ‘findEncoding’:
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok.h:272:10: warning: ‘buf’ may be used uninitialized [-Wmaybe-uninitialized]
+  272 |   (((enc)->utf8Convert)(enc, fromP, fromLim, toP, toLim))
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok_ns.c:95:3: note: in expansion of macro ‘XmlUtf8Convert’
+   95 |   XmlUtf8Convert(enc, &ptr, end, &p, p + ENCODING_MAX - 1);
+      |   ^~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok.h:272:10: note: by argument 5 of type ‘const char *’ to ‘enum XML_Convert_Result(const ENCODING *, const char **, const char *, char **, const char *)’ {aka ‘enum XML_Convert_Result(const struct encoding *, const char **, const char *, char **, const char *)’}
+  272 |   (((enc)->utf8Convert)(enc, fromP, fromLim, toP, toLim))
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok_ns.c:95:3: note: in expansion of macro ‘XmlUtf8Convert’
+   95 |   XmlUtf8Convert(enc, &ptr, end, &p, p + ENCODING_MAX - 1);
+      |   ^~~~~~~~~~~~~~
+In file included from /home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok.c:1646:
+/home/z/my-project/work/hostval2/repo-build/Modules/expat/xmltok_ns.c:92:8: note: ‘buf’ declared here
+   92 |   char buf[ENCODING_MAX];
+      |        ^~~
+== repo tree host build: OK ==
+configure: WARNING:
+
+  By default, distutils will build C++ extension modules with "g++".
+  If this is not intended, then set CXX on the configure command line.
+  
+../Python/ast.c: In function ‘ast_for_import_stmt’:
+../Python/ast.c:2624:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2624 |             if (!import_alias)
+      |             ^~
+In file included from ../Include/Python-ast.h:3,
+                 from ../Python/ast.c:7:
+../Include/asdl.h:42:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   42 | #define asdl_seq_SET(S, I, V) (S)->elements[I] = (V)
+      |                               ^
+../Python/ast.c:2626:17: note: in expansion of macro ‘asdl_seq_SET’
+ 2626 |                 asdl_seq_SET(aliases, 0, import_alias);
+      |                 ^~~~~~~~~~~~
+../Python/ast.c:2631:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2631 |                 if (!import_alias)
+      |                 ^~
+../Include/asdl.h:42:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   42 | #define asdl_seq_SET(S, I, V) (S)->elements[I] = (V)
+      |                               ^
+../Python/ast.c:2633:21: note: in expansion of macro ‘asdl_seq_SET’
+ 2633 |                     asdl_seq_SET(aliases, i / 2, import_alias);
+      |                     ^~~~~~~~~~~~
+../Modules/signalmodule.c: In function ‘signal_siginterrupt’:
+../Modules/signalmodule.c:395:5: warning: ‘siginterrupt’ is deprecated: Use sigaction with SA_RESTART instead [-Wdeprecated-declarations]
+  395 |     if (siginterrupt(sig_num, flag)<0) {
+      |     ^~
+In file included from ../Modules/signalmodule.c:17:
+/usr/include/signal.h:324:12: note: declared here
+  324 | extern int siginterrupt (int __sig, int __interrupt) __THROW
+      |            ^~~~~~~~~~~~
+/usr/bin/ld: libpython2.7.a(posixmodule.o): in function `posix_tempnam':
+/home/z/my-project/work/hostval2/Python-2.7.18/build-host/../Modules/posixmodule.c:7595:(.text+0x9d4): warning: the use of `tempnam' is dangerous, better use `mkstemp'
+/usr/bin/ld: libpython2.7.a(posixmodule.o): in function `posix_tmpnam':
+/home/z/my-project/work/hostval2/Python-2.7.18/build-host/../Modules/posixmodule.c:7648:(.text+0x8df): warning: the use of `tmpnam_r' is dangerous, better use `mkstemp'
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c: In function ‘floattime’:
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c:1019:9: warning: ‘ftime’ is deprecated: Use gettimeofday or clock_gettime instead [-Wdeprecated-declarations]
+ 1019 |         ftime(&t);
+      |         ^~~~~
+In file included from /home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c:31:
+/usr/include/x86_64-linux-gnu/sys/timeb.h:29:12: note: declared here
+   29 | extern int ftime (struct timeb *__timebuf)
+      |            ^~~~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c: In function ‘floattime’:
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c:1019:9: warning: ‘ftime’ is deprecated: Use gettimeofday or clock_gettime instead [-Wdeprecated-declarations]
+ 1019 |         ftime(&t);
+      |         ^~~~~
+In file included from /home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c:31:
+/usr/include/x86_64-linux-gnu/sys/timeb.h:29:12: note: declared here
+   29 | extern int ftime (struct timeb *__timebuf)
+      |            ^~~~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c: In function ‘floattime’:
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c:1019:9: warning: ‘ftime’ is deprecated: Use gettimeofday or clock_gettime instead [-Wdeprecated-declarations]
+ 1019 |         ftime(&t);
+      |         ^~~~~
+In file included from /home/z/my-project/work/hostval2/Python-2.7.18/Modules/timemodule.c:31:
+/usr/include/x86_64-linux-gnu/sys/timeb.h:29:12: note: declared here
+   29 | extern int ftime (struct timeb *__timebuf)
+      |            ^~~~~
+In file included from /home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok.c:55:
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok_ns.c: In function ‘findEncodingNS’:
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok.h:272:10: warning: ‘buf’ may be used uninitialized [-Wmaybe-uninitialized]
+  272 |   (((enc)->utf8Convert)(enc, fromP, fromLim, toP, toLim))
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok_ns.c:95:3: note: in expansion of macro ‘XmlUtf8Convert’
+   95 |   XmlUtf8Convert(enc, &ptr, end, &p, p + ENCODING_MAX - 1);
+      |   ^~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok.h:272:10: note: by argument 5 of type ‘const char *’ to ‘enum XML_Convert_Result(const ENCODING *, const char **, const char *, char **, const char *)’ {aka ‘enum XML_Convert_Result(const struct encoding *, const char **, const char *, char **, const char *)’}
+  272 |   (((enc)->utf8Convert)(enc, fromP, fromLim, toP, toLim))
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok_ns.c:95:3: note: in expansion of macro ‘XmlUtf8Convert’
+   95 |   XmlUtf8Convert(enc, &ptr, end, &p, p + ENCODING_MAX - 1);
+      |   ^~~~~~~~~~~~~~
+In file included from /home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok.c:1657:
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok_ns.c:92:8: note: ‘buf’ declared here
+   92 |   char buf[ENCODING_MAX];
+      |        ^~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok_ns.c: In function ‘findEncoding’:
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok.h:272:10: warning: ‘buf’ may be used uninitialized [-Wmaybe-uninitialized]
+  272 |   (((enc)->utf8Convert)(enc, fromP, fromLim, toP, toLim))
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok_ns.c:95:3: note: in expansion of macro ‘XmlUtf8Convert’
+   95 |   XmlUtf8Convert(enc, &ptr, end, &p, p + ENCODING_MAX - 1);
+      |   ^~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok.h:272:10: note: by argument 5 of type ‘const char *’ to ‘enum XML_Convert_Result(const ENCODING *, const char **, const char *, char **, const char *)’ {aka ‘enum XML_Convert_Result(const struct encoding *, const char **, const char *, char **, const char *)’}
+  272 |   (((enc)->utf8Convert)(enc, fromP, fromLim, toP, toLim))
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok_ns.c:95:3: note: in expansion of macro ‘XmlUtf8Convert’
+   95 |   XmlUtf8Convert(enc, &ptr, end, &p, p + ENCODING_MAX - 1);
+      |   ^~~~~~~~~~~~~~
+In file included from /home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok.c:1646:
+/home/z/my-project/work/hostval2/Python-2.7.18/Modules/expat/xmltok_ns.c:92:8: note: ‘buf’ declared here
+   92 |   char buf[ENCODING_MAX];
+      |        ^~~
+== pristine build: OK ==
+test_float: pristine=0 patched=0
+test_str: pristine=0 patched=0
+test_string: pristine=0 patched=0
+test_format: pristine=0 patched=0
+test_unicode: pristine=0 patched=0
+test_os: pristine=0 patched=0
+test_posix: pristine=0 patched=0
+test_tempfile: pristine=0 patched=0
+test_file: pristine=0 patched=0
+test_shutil: pristine=0 patched=0
+== regression status: NONE ==
+
+Total duration: 10 ms
+Tests result: SUCCESS
+syntax __AROS__: Python/dtoa.c -> 0 errors
+syntax __AROS__: Python/pystrtod.c -> 0 errors
+syntax __AROS__: Objects/floatobject.c -> 0 errors
+syntax __AROS__: Objects/stringobject.c -> 0 errors
+syntax __AROS__: Modules/posixmodule.c -> 0 errors
+syntax __AROS__: Python/random.c -> 0 errors
+syntax __AROS__: Python/sysmodule.c -> 0 errors
+== host validation complete ==

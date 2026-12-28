@@ -1,0 +1,86 @@
+--- Modules/termios.c	2020-04-19 21:13:39.000000000 +0000
++++ Modules/termios.c	2026-12-26 17:14:45.000000000 +0000
+@@ -220,6 +220,12 @@
+ {
+     int fd, duration;
+ 
++#ifdef __AROS__
++    /* AROS posixc: tcsendbreak is marked NOTIMPL in <termios.h>. */
++    PyErr_SetString(PyExc_NotImplementedError,
++                    "tcsendbreak() is not available on AROS");
++    return NULL;
++#else
+     if (!PyArg_ParseTuple(args, "O&i:tcsendbreak",
+                           fdconv, &fd, &duration))
+         return NULL;
+@@ -228,6 +234,7 @@
+ 
+     Py_INCREF(Py_None);
+     return Py_None;
++#endif /* __AROS__ */
+ }
+ 
+ PyDoc_STRVAR(termios_tcdrain__doc__,
+@@ -240,6 +247,12 @@
+ {
+     int fd;
+ 
++#ifdef __AROS__
++    /* AROS posixc: tcdrain is marked NOTIMPL in <termios.h>. */
++    PyErr_SetString(PyExc_NotImplementedError,
++                    "tcdrain() is not available on AROS");
++    return NULL;
++#else
+     if (!PyArg_ParseTuple(args, "O&:tcdrain",
+                           fdconv, &fd))
+         return NULL;
+@@ -248,6 +261,7 @@
+ 
+     Py_INCREF(Py_None);
+     return Py_None;
++#endif /* __AROS__ */
+ }
+ 
+ PyDoc_STRVAR(termios_tcflush__doc__,
+@@ -263,6 +277,12 @@
+ {
+     int fd, queue;
+ 
++#ifdef __AROS__
++    /* AROS posixc: tcflush is marked NOTIMPL in <termios.h>. */
++    PyErr_SetString(PyExc_NotImplementedError,
++                    "tcflush() is not available on AROS");
++    return NULL;
++#else
+     if (!PyArg_ParseTuple(args, "O&i:tcflush",
+                           fdconv, &fd, &queue))
+         return NULL;
+@@ -271,6 +291,7 @@
+ 
+     Py_INCREF(Py_None);
+     return Py_None;
++#endif /* __AROS__ */
+ }
+ 
+ PyDoc_STRVAR(termios_tcflow__doc__,
+@@ -286,6 +307,12 @@
+ {
+     int fd, action;
+ 
++#ifdef __AROS__
++    /* AROS posixc: tcflow is marked NOTIMPL in <termios.h>. */
++    PyErr_SetString(PyExc_NotImplementedError,
++                    "tcflow() is not available on AROS");
++    return NULL;
++#else
+     if (!PyArg_ParseTuple(args, "O&i:tcflow",
+                           fdconv, &fd, &action))
+         return NULL;
+@@ -294,6 +321,7 @@
+ 
+     Py_INCREF(Py_None);
+     return Py_None;
++#endif /* __AROS__ */
+ }
+ 
+ static PyMethodDef termios_methods[] =

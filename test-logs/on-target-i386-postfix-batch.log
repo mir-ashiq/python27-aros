@@ -1,0 +1,1775 @@
+BATCH-HEADER arch=i386 platform=aros pyver=2.7.18
+BATCH-TEST test_float     begin
+test_conversion_to_int (test.test_float.GeneralFloatCases) ... ok
+test_float (test.test_float.GeneralFloatCases) ... ok
+test_float_buffer (test.test_float.GeneralFloatCases) ... ok
+test_float_mod (test.test_float.GeneralFloatCases) ... ok
+test_float_pow (test.test_float.GeneralFloatCases) ... ok
+test_float_with_comma (test.test_float.GeneralFloatCases) ... skipped 'decimal_point is not ","'
+test_floatasratio (test.test_float.GeneralFloatCases) ... ok
+test_floatconversion (test.test_float.GeneralFloatCases) ... ok
+test_is_integer (test.test_float.GeneralFloatCases) ... ok
+test_non_numeric_input_types (test.test_float.GeneralFloatCases) ... ok
+test_getformat (test.test_float.FormatFunctionsTestCase) ... ok
+test_setformat (test.test_float.FormatFunctionsTestCase) ... ok
+test_double_specials_dont_unpack (test.test_float.UnknownFormatTestCase) ... ok
+test_float_specials_dont_unpack (test.test_float.UnknownFormatTestCase) ... ok
+test_double_specials_do_unpack (test.test_float.IEEEFormatTestCase) ... ok
+test_float_specials_do_unpack (test.test_float.IEEEFormatTestCase) ... ok
+test_format (test.test_float.IEEEFormatTestCase) ... ok
+test_format_testfile (test.test_float.IEEEFormatTestCase) ... ok
+test_issue5864 (test.test_float.IEEEFormatTestCase) ... ok
+test_negative_zero (test.test_float.IEEEFormatTestCase) ... ok
+test_underflow_sign (test.test_float.IEEEFormatTestCase) ... ok
+test_repr (test.test_float.ReprTestCase) ... ok
+test_short_repr (test.test_float.ReprTestCase) ... FAIL
+test_format_specials (test.test_float.RoundTestCase) ... ok
+test_halfway_cases (test.test_float.RoundTestCase) ... ok
+test_inf_nan (test.test_float.RoundTestCase) ... ok
+test_large_n (test.test_float.RoundTestCase) ... ok
+test_overflow (test.test_float.RoundTestCase) ... ok
+test_previous_round_bugs (test.test_float.RoundTestCase) ... ok
+test_second_argument_type (test.test_float.RoundTestCase) ... ok
+test_small_n (test.test_float.RoundTestCase) ... ok
+test_hash_inf (test.test_float.InfNanTest) ... ok
+test_inf_as_str (test.test_float.InfNanTest) ... ok
+test_inf_from_str (test.test_float.InfNanTest) ... ok
+test_nan_as_str (test.test_float.InfNanTest) ... ok
+test_nan_from_str (test.test_float.InfNanTest) ... ok
+test_ends (test.test_float.HexFloatTestCase) ... ok
+test_from_hex (test.test_float.HexFloatTestCase) ... ok
+test_invalid_inputs (test.test_float.HexFloatTestCase) ... ok
+test_roundtrip (test.test_float.HexFloatTestCase) ... ok
+test_whitespace (test.test_float.HexFloatTestCase) ... ok
+
+======================================================================
+FAIL: test_short_repr (test.test_float.ReprTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_float.py", line 743, in test_short_repr
+    self.assertEqual(s, repr(float(s)))
+AssertionError: '8.72293771110361e+25' != '8.722937711103609e+25'
+
+----------------------------------------------------------------------
+Ran 41 tests in 5.241s
+
+FAILED (failures=1, skipped=1)
+BATCH-TEST test_float     FAIL:Traceback (most recent call last):   File "RAM:Lib/test/test_float.py"
+BATCH-TEST test_str       begin
+test___contains__ (test.test_str.StrTest) ... ok
+test__format__ (test.test_str.StrTest) ... ok
+test_basic_creation (test.test_str.StrTest) ... ok
+test_buffer_is_readonly (test.test_str.StrTest) ... ok
+test_bug1001011 (test.test_str.StrTest) ... ok
+test_capitalize (test.test_str.StrTest) ... ok
+test_center (test.test_str.StrTest) ... ok
+test_conversion (test.test_str.StrTest) ... ok
+test_count (test.test_str.StrTest) ... ok
+test_encode_and_decode_kwargs (test.test_str.StrTest) ... ok
+test_encoding_decoding (test.test_str.StrTest) ... ok
+test_endswith (test.test_str.StrTest) ... ok
+test_expandtabs (test.test_str.StrTest) ... ok
+test_expandtabs_overflows_gracefully (test.test_str.StrTest) ... ok
+test_extended_getslice (test.test_str.StrTest) ... ok
+test_find (test.test_str.StrTest) ... ok
+test_find_etc_raise_correct_error_messages (test.test_str.StrTest) ... ok
+test_fixtype (test.test_str.StrTest) ... ok
+test_floatformatting (test.test_str.StrTest) ... ok
+test_format (test.test_str.StrTest) ... ok
+test_format_auto_numbering (test.test_str.StrTest) ... ok
+test_format_c_overflow (test.test_str.StrTest) ... ok
+test_format_huge_item_number (test.test_str.StrTest) ... ok
+test_format_huge_precision (test.test_str.StrTest) ... ok
+test_format_huge_width (test.test_str.StrTest) ... ok
+test_formatting (test.test_str.StrTest) ... ok
+test_formatting_c_limits (test.test_str.StrTest) ... ok
+test_formatting_huge_precision (test.test_str.StrTest) ... ok
+test_formatting_huge_width (test.test_str.StrTest) ... ok
+test_hash (test.test_str.StrTest) ... ok
+test_index (test.test_str.StrTest) ... ok
+test_inplace_rewrites (test.test_str.StrTest) ... ok
+test_isalnum (test.test_str.StrTest) ... ok
+test_isalpha (test.test_str.StrTest) ... ok
+test_isdigit (test.test_str.StrTest) ... ok
+test_islower (test.test_str.StrTest) ... ok
+test_isspace (test.test_str.StrTest) ... ok
+test_issue28598_strsubclass_rhs (test.test_str.StrTest) ... ok
+test_istitle (test.test_str.StrTest) ... ok
+test_isupper (test.test_str.StrTest) ... ok
+test_join (test.test_str.StrTest) ... ok
+test_ljust (test.test_str.StrTest) ... ok
+test_lower (test.test_str.StrTest) ... ok
+test_mul (test.test_str.StrTest) ... ok
+test_none_arguments (test.test_str.StrTest) ... ok
+test_partition (test.test_str.StrTest) ... ok
+test_replace (test.test_str.StrTest) ... ok
+test_replace_overflow (test.test_str.StrTest) ... ok
+test_rfind (test.test_str.StrTest) ... ok
+test_rindex (test.test_str.StrTest) ... ok
+test_rjust (test.test_str.StrTest) ... ok
+test_rpartition (test.test_str.StrTest) ... ok
+test_rsplit (test.test_str.StrTest) ... ok
+test_slice (test.test_str.StrTest) ... ok
+test_split (test.test_str.StrTest) ... ok
+test_splitlines (test.test_str.StrTest) ... ok
+test_startswith (test.test_str.StrTest) ... ok
+test_startswith_endswith_errors (test.test_str.StrTest) ... ok
+test_strip (test.test_str.StrTest) ... ok
+test_strip_whitespace (test.test_str.StrTest) ... ok
+test_subscript (test.test_str.StrTest) ... ok
+test_swapcase (test.test_str.StrTest) ... ok
+test_title (test.test_str.StrTest) ... ok
+test_upper (test.test_str.StrTest) ... ok
+test_zfill (test.test_str.StrTest) ... ok
+test_from_format (test.test_str.CAPITest) ... skipped 'No module named _ctypes'
+
+----------------------------------------------------------------------
+Ran 66 tests in 10.281s
+
+OK (skipped=1)
+BATCH-TEST test_str       PASS
+BATCH-TEST test_string    begin
+test_capitalize (test.test_string.StringTest) ... ok
+test_center (test.test_string.StringTest) ... ok
+test_count (test.test_string.StringTest) ... ok
+test_expandtabs (test.test_string.StringTest) ... ok
+test_find (test.test_string.StringTest) ... ok
+test_fixtype (test.test_string.StringTest) ... ok
+test_hash (test.test_string.StringTest) ... ok
+test_index (test.test_string.StringTest) ... ok
+test_join (test.test_string.StringTest) ... ok
+test_ljust (test.test_string.StringTest) ... ok
+test_lower (test.test_string.StringTest) ... ok
+test_maketrans (test.test_string.StringTest) ... ok
+test_replace (test.test_string.StringTest) ... ok
+test_replace_overflow (test.test_string.StringTest) ... ok
+test_rfind (test.test_string.StringTest) ... ok
+test_rindex (test.test_string.StringTest) ... ok
+test_rjust (test.test_string.StringTest) ... ok
+test_rsplit (test.test_string.StringTest) ... ok
+test_split (test.test_string.StringTest) ... ok
+test_strip (test.test_string.StringTest) ... ok
+test_strip_whitespace (test.test_string.StringTest) ... ok
+test_swapcase (test.test_string.StringTest) ... ok
+test_translate (test.test_string.StringTest) ... ok
+test_upper (test.test_string.StringTest) ... ok
+test_zfill (test.test_string.StringTest) ... ok
+test_atof (test.test_string.ModuleTest) ... ok
+test_atoi (test.test_string.ModuleTest) ... ok
+test_atol (test.test_string.ModuleTest) ... ok
+test_attrs (test.test_string.ModuleTest) ... ok
+test_capwords (test.test_string.ModuleTest) ... ok
+test_format_keyword_arguments (test.test_string.ModuleTest) ... ok
+test_formatter (test.test_string.ModuleTest) ... ok
+test_maketrans (test.test_string.ModuleTest) ... ok
+test_builtin (test.test_string.BytesAliasTest) ... ok
+test_syntax (test.test_string.BytesAliasTest) ... ok
+test_SafeTemplate (test.test_string.TestTemplate) ... ok
+test_braced_override (test.test_string.TestTemplate) ... ok
+test_braced_override_safe (test.test_string.TestTemplate) ... ok
+test_delimiter_override (test.test_string.TestTemplate) ... ok
+test_escapes (test.test_string.TestTemplate) ... ok
+test_idpattern_override (test.test_string.TestTemplate) ... ok
+test_invalid_placeholders (test.test_string.TestTemplate) ... ok
+test_keyword_arguments (test.test_string.TestTemplate) ... ok
+test_keyword_arguments_safe (test.test_string.TestTemplate) ... ok
+test_pattern_override (test.test_string.TestTemplate) ... ok
+test_percents (test.test_string.TestTemplate) ... ok
+test_regular_templates (test.test_string.TestTemplate) ... ok
+test_regular_templates_with_braces (test.test_string.TestTemplate) ... ok
+test_stringification (test.test_string.TestTemplate) ... ok
+test_tupleargs (test.test_string.TestTemplate) ... ok
+test_unicode_values (test.test_string.TestTemplate) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 7.921s
+
+OK
+BATCH-TEST test_string    PASS
+BATCH-TEST test_format    begin
+test_format (test.test_format.FormatTest) ... '%.1d' % (1,) =? '1' ... yes
+u'%.1d' % (1,) =? '1' ... yes
+'%.*d' % (2147483647, 1) works? ... overflow (this is fine)
+u'%.*d' % (2147483647, 1) works? ... overflow (this is fine)
+'%.100d' % (1,) =? '0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001' ... yes
+u'%.100d' % (1,) =? '0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001' ... yes
+'%#.117x' % (1,) =? '0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001' ... overflow (this is fine)
+u'%#.117x' % (1,) =? '0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001' ... overflow (this is fine)
+'%#.118x' % (1,) =? '0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001' ... overflow (this is fine)
+u'%#.118x' % (1,) =? '0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001' ... overflow (this is fine)
+'%f' % (1.0,) =? '1.000000' ... yes
+u'%f' % (1.0,) =? '1.000000' ... yes
+'%#.*g' % (109, -3.3333333333333334e+48) works? ... yes
+u'%#.*g' % (109, -3.3333333333333334e+48) works? ... yes
+'%#.*g' % (110, -3.3333333333333334e+48) works? ... yes
+u'%#.*g' % (110, -3.3333333333333334e+48) works? ... yes
+'%#.*g' % (110, -3.333333333333333e+99) works? ... yes
+u'%#.*g' % (110, -3.333333333333333e+99) works? ... yes
+'%12.*f' % (123456, 1.0) works? ... yes
+u'%12.*f' % (123456, 1.0) works? ... yes
+'%#.*g' % (110, -3.333333333333333e+99) works? ... yes
+u'%#.*g' % (110, -3.333333333333333e+99) works? ... yes
+'%#.*G' % (110, -3.333333333333333e+99) works? ... yes
+u'%#.*G' % (110, -3.333333333333333e+99) works? ... yes
+'%#.*f' % (110, -3.333333333333333e+99) works? ... yes
+u'%#.*f' % (110, -3.333333333333333e+99) works? ... yes
+'%#.*F' % (110, -3.333333333333333e+99) works? ... yes
+u'%#.*F' % (110, -3.333333333333333e+99) works? ... yes
+'%x' % 10L =? 'a' ... yes
+u'%x' % 10L =? 'a' ... yes
+'%x' % 100000000000L =? '174876e800' ... yes
+u'%x' % 100000000000L =? '174876e800' ... yes
+'%o' % 10L =? '12' ... yes
+u'%o' % 10L =? '12' ... yes
+'%o' % 100000000000L =? '1351035564000' ... yes
+u'%o' % 100000000000L =? '1351035564000' ... yes
+'%d' % 10L =? '10' ... yes
+u'%d' % 10L =? '10' ... yes
+'%d' % 100000000000L =? '100000000000' ... yes
+u'%d' % 100000000000L =? '100000000000' ... yes
+'%d' % 123456789012345678901234567890L =? '123456789012345678901234567890' ... yes
+u'%d' % 123456789012345678901234567890L =? '123456789012345678901234567890' ... yes
+'%d' % -123456789012345678901234567890L =? '-123456789012345678901234567890' ... yes
+u'%d' % -123456789012345678901234567890L =? '-123456789012345678901234567890' ... yes
+'%5d' % -123456789012345678901234567890L =? '-123456789012345678901234567890' ... yes
+u'%5d' % -123456789012345678901234567890L =? '-123456789012345678901234567890' ... yes
+'%31d' % -123456789012345678901234567890L =? '-123456789012345678901234567890' ... yes
+u'%31d' % -123456789012345678901234567890L =? '-123456789012345678901234567890' ... yes
+'%32d' % -123456789012345678901234567890L =? ' -123456789012345678901234567890' ... yes
+u'%32d' % -123456789012345678901234567890L =? ' -123456789012345678901234567890' ... yes
+'%-32d' % -123456789012345678901234567890L =? '-123456789012345678901234567890 ' ... yes
+u'%-32d' % -123456789012345678901234567890L =? '-123456789012345678901234567890 ' ... yes
+'%032d' % -123456789012345678901234567890L =? '-0123456789012345678901234567890' ... yes
+u'%032d' % -123456789012345678901234567890L =? '-0123456789012345678901234567890' ... yes
+'%-032d' % -123456789012345678901234567890L =? '-123456789012345678901234567890 ' ... yes
+u'%-032d' % -123456789012345678901234567890L =? '-123456789012345678901234567890 ' ... yes
+'%034d' % -123456789012345678901234567890L =? '-000123456789012345678901234567890' ... yes
+u'%034d' % -123456789012345678901234567890L =? '-000123456789012345678901234567890' ... yes
+'%034d' % 123456789012345678901234567890L =? '0000123456789012345678901234567890' ... yes
+u'%034d' % 123456789012345678901234567890L =? '0000123456789012345678901234567890' ... yes
+'%0+34d' % 123456789012345678901234567890L =? '+000123456789012345678901234567890' ... yes
+u'%0+34d' % 123456789012345678901234567890L =? '+000123456789012345678901234567890' ... yes
+'%+34d' % 123456789012345678901234567890L =? '   +123456789012345678901234567890' ... yes
+u'%+34d' % 123456789012345678901234567890L =? '   +123456789012345678901234567890' ... yes
+'%34d' % 123456789012345678901234567890L =? '    123456789012345678901234567890' ... yes
+u'%34d' % 123456789012345678901234567890L =? '    123456789012345678901234567890' ... yes
+'%.2d' % 123456789012345678901234567890L =? '123456789012345678901234567890' ... yes
+u'%.2d' % 123456789012345678901234567890L =? '123456789012345678901234567890' ... yes
+'%.30d' % 123456789012345678901234567890L =? '123456789012345678901234567890' ... yes
+u'%.30d' % 123456789012345678901234567890L =? '123456789012345678901234567890' ... yes
+'%.31d' % 123456789012345678901234567890L =? '0123456789012345678901234567890' ... yes
+u'%.31d' % 123456789012345678901234567890L =? '0123456789012345678901234567890' ... yes
+'%32.31d' % 123456789012345678901234567890L =? ' 0123456789012345678901234567890' ... yes
+u'%32.31d' % 123456789012345678901234567890L =? ' 0123456789012345678901234567890' ... yes
+'%d' % 1.2345678901234568e+29 =? '123456________________________' ... yes
+u'%d' % 1.2345678901234568e+29 =? '123456________________________' ... yes
+'%x' % 1375488932362216742658885L =? '1234567890abcdef12345' ... yes
+u'%x' % 1375488932362216742658885L =? '1234567890abcdef12345' ... yes
+'%x' % -1375488932362216742658885L =? '-1234567890abcdef12345' ... yes
+u'%x' % -1375488932362216742658885L =? '-1234567890abcdef12345' ... yes
+'%5x' % -1375488932362216742658885L =? '-1234567890abcdef12345' ... yes
+u'%5x' % -1375488932362216742658885L =? '-1234567890abcdef12345' ... yes
+'%22x' % -1375488932362216742658885L =? '-1234567890abcdef12345' ... yes
+u'%22x' % -1375488932362216742658885L =? '-1234567890abcdef12345' ... yes
+'%23x' % -1375488932362216742658885L =? ' -1234567890abcdef12345' ... yes
+u'%23x' % -1375488932362216742658885L =? ' -1234567890abcdef12345' ... yes
+'%-23x' % -1375488932362216742658885L =? '-1234567890abcdef12345 ' ... yes
+u'%-23x' % -1375488932362216742658885L =? '-1234567890abcdef12345 ' ... yes
+'%023x' % -1375488932362216742658885L =? '-01234567890abcdef12345' ... yes
+u'%023x' % -1375488932362216742658885L =? '-01234567890abcdef12345' ... yes
+'%-023x' % -1375488932362216742658885L =? '-1234567890abcdef12345 ' ... yes
+u'%-023x' % -1375488932362216742658885L =? '-1234567890abcdef12345 ' ... yes
+'%025x' % -1375488932362216742658885L =? '-0001234567890abcdef12345' ... yes
+u'%025x' % -1375488932362216742658885L =? '-0001234567890abcdef12345' ... yes
+'%025x' % 1375488932362216742658885L =? '00001234567890abcdef12345' ... yes
+u'%025x' % 1375488932362216742658885L =? '00001234567890abcdef12345' ... yes
+'%0+25x' % 1375488932362216742658885L =? '+0001234567890abcdef12345' ... yes
+u'%0+25x' % 1375488932362216742658885L =? '+0001234567890abcdef12345' ... yes
+'%+25x' % 1375488932362216742658885L =? '   +1234567890abcdef12345' ... yes
+u'%+25x' % 1375488932362216742658885L =? '   +1234567890abcdef12345' ... yes
+'%25x' % 1375488932362216742658885L =? '    1234567890abcdef12345' ... yes
+u'%25x' % 1375488932362216742658885L =? '    1234567890abcdef12345' ... yes
+'%.2x' % 1375488932362216742658885L =? '1234567890abcdef12345' ... yes
+u'%.2x' % 1375488932362216742658885L =? '1234567890abcdef12345' ... yes
+'%.21x' % 1375488932362216742658885L =? '1234567890abcdef12345' ... yes
+u'%.21x' % 1375488932362216742658885L =? '1234567890abcdef12345' ... yes
+'%.22x' % 1375488932362216742658885L =? '01234567890abcdef12345' ... yes
+u'%.22x' % 1375488932362216742658885L =? '01234567890abcdef12345' ... yes
+'%23.22x' % 1375488932362216742658885L =? ' 01234567890abcdef12345' ... yes
+u'%23.22x' % 1375488932362216742658885L =? ' 01234567890abcdef12345' ... yes
+'%-23.22x' % 1375488932362216742658885L =? '01234567890abcdef12345 ' ... yes
+u'%-23.22x' % 1375488932362216742658885L =? '01234567890abcdef12345 ' ... yes
+'%X' % 1375488932362216742658885L =? '1234567890ABCDEF12345' ... yes
+u'%X' % 1375488932362216742658885L =? '1234567890ABCDEF12345' ... yes
+'%#X' % 1375488932362216742658885L =? '0X1234567890ABCDEF12345' ... yes
+u'%#X' % 1375488932362216742658885L =? '0X1234567890ABCDEF12345' ... yes
+'%#x' % 1375488932362216742658885L =? '0x1234567890abcdef12345' ... yes
+u'%#x' % 1375488932362216742658885L =? '0x1234567890abcdef12345' ... yes
+'%#x' % -1375488932362216742658885L =? '-0x1234567890abcdef12345' ... yes
+u'%#x' % -1375488932362216742658885L =? '-0x1234567890abcdef12345' ... yes
+'%#.23x' % -1375488932362216742658885L =? '-0x001234567890abcdef12345' ... yes
+u'%#.23x' % -1375488932362216742658885L =? '-0x001234567890abcdef12345' ... yes
+'%#+.23x' % 1375488932362216742658885L =? '+0x001234567890abcdef12345' ... yes
+u'%#+.23x' % 1375488932362216742658885L =? '+0x001234567890abcdef12345' ... yes
+'%# .23x' % 1375488932362216742658885L =? ' 0x001234567890abcdef12345' ... yes
+u'%# .23x' % 1375488932362216742658885L =? ' 0x001234567890abcdef12345' ... yes
+'%#+.23X' % 1375488932362216742658885L =? '+0X001234567890ABCDEF12345' ... yes
+u'%#+.23X' % 1375488932362216742658885L =? '+0X001234567890ABCDEF12345' ... yes
+'%#-+.23X' % 1375488932362216742658885L =? '+0X001234567890ABCDEF12345' ... yes
+u'%#-+.23X' % 1375488932362216742658885L =? '+0X001234567890ABCDEF12345' ... yes
+'%#-+26.23X' % 1375488932362216742658885L =? '+0X001234567890ABCDEF12345' ... yes
+u'%#-+26.23X' % 1375488932362216742658885L =? '+0X001234567890ABCDEF12345' ... yes
+'%#-+27.23X' % 1375488932362216742658885L =? '+0X001234567890ABCDEF12345 ' ... yes
+u'%#-+27.23X' % 1375488932362216742658885L =? '+0X001234567890ABCDEF12345 ' ... yes
+'%#+27.23X' % 1375488932362216742658885L =? ' +0X001234567890ABCDEF12345' ... yes
+u'%#+27.23X' % 1375488932362216742658885L =? ' +0X001234567890ABCDEF12345' ... yes
+'%#+027.23X' % 1375488932362216742658885L =? '+0X0001234567890ABCDEF12345' ... yes
+u'%#+027.23X' % 1375488932362216742658885L =? '+0X0001234567890ABCDEF12345' ... yes
+'%#+27.23X' % 1375488932362216742658885L =? ' +0X001234567890ABCDEF12345' ... yes
+u'%#+27.23X' % 1375488932362216742658885L =? ' +0X001234567890ABCDEF12345' ... yes
+'%x' % 1.3754889323622168e+24 =? '123456_______________' ... yes
+u'%x' % 1.3754889323622168e+24 =? '123456_______________' ... yes
+'%o' % 12935167030485801517351291832L =? '12345670123456701234567012345670' ... yes
+u'%o' % 12935167030485801517351291832L =? '12345670123456701234567012345670' ... yes
+'%o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670' ... yes
+u'%o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670' ... yes
+'%5o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670' ... yes
+u'%5o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670' ... yes
+'%33o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670' ... yes
+u'%33o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670' ... yes
+'%34o' % -12935167030485801517351291832L =? ' -12345670123456701234567012345670' ... yes
+u'%34o' % -12935167030485801517351291832L =? ' -12345670123456701234567012345670' ... yes
+'%-34o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670 ' ... yes
+u'%-34o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670 ' ... yes
+'%034o' % -12935167030485801517351291832L =? '-012345670123456701234567012345670' ... yes
+u'%034o' % -12935167030485801517351291832L =? '-012345670123456701234567012345670' ... yes
+'%-034o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670 ' ... yes
+u'%-034o' % -12935167030485801517351291832L =? '-12345670123456701234567012345670 ' ... yes
+'%036o' % -12935167030485801517351291832L =? '-00012345670123456701234567012345670' ... yes
+u'%036o' % -12935167030485801517351291832L =? '-00012345670123456701234567012345670' ... yes
+'%036o' % 12935167030485801517351291832L =? '000012345670123456701234567012345670' ... yes
+u'%036o' % 12935167030485801517351291832L =? '000012345670123456701234567012345670' ... yes
+'%0+36o' % 12935167030485801517351291832L =? '+00012345670123456701234567012345670' ... yes
+u'%0+36o' % 12935167030485801517351291832L =? '+00012345670123456701234567012345670' ... yes
+'%+36o' % 12935167030485801517351291832L =? '   +12345670123456701234567012345670' ... yes
+u'%+36o' % 12935167030485801517351291832L =? '   +12345670123456701234567012345670' ... yes
+'%36o' % 12935167030485801517351291832L =? '    12345670123456701234567012345670' ... yes
+u'%36o' % 12935167030485801517351291832L =? '    12345670123456701234567012345670' ... yes
+'%.2o' % 12935167030485801517351291832L =? '12345670123456701234567012345670' ... yes
+u'%.2o' % 12935167030485801517351291832L =? '12345670123456701234567012345670' ... yes
+'%.32o' % 12935167030485801517351291832L =? '12345670123456701234567012345670' ... yes
+u'%.32o' % 12935167030485801517351291832L =? '12345670123456701234567012345670' ... yes
+'%.33o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+u'%.33o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+'%34.33o' % 12935167030485801517351291832L =? ' 012345670123456701234567012345670' ... yes
+u'%34.33o' % 12935167030485801517351291832L =? ' 012345670123456701234567012345670' ... yes
+'%-34.33o' % 12935167030485801517351291832L =? '012345670123456701234567012345670 ' ... yes
+u'%-34.33o' % 12935167030485801517351291832L =? '012345670123456701234567012345670 ' ... yes
+'%o' % 12935167030485801517351291832L =? '12345670123456701234567012345670' ... yes
+u'%o' % 12935167030485801517351291832L =? '12345670123456701234567012345670' ... yes
+'%#o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+u'%#o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+'%#o' % -12935167030485801517351291832L =? '-012345670123456701234567012345670' ... yes
+u'%#o' % -12935167030485801517351291832L =? '-012345670123456701234567012345670' ... yes
+'%#.34o' % -12935167030485801517351291832L =? '-0012345670123456701234567012345670' ... yes
+u'%#.34o' % -12935167030485801517351291832L =? '-0012345670123456701234567012345670' ... yes
+'%#+.34o' % 12935167030485801517351291832L =? '+0012345670123456701234567012345670' ... yes
+u'%#+.34o' % 12935167030485801517351291832L =? '+0012345670123456701234567012345670' ... yes
+'%# .34o' % 12935167030485801517351291832L =? ' 0012345670123456701234567012345670' ... yes
+u'%# .34o' % 12935167030485801517351291832L =? ' 0012345670123456701234567012345670' ... yes
+'%#+.34o' % 12935167030485801517351291832L =? '+0012345670123456701234567012345670' ... yes
+u'%#+.34o' % 12935167030485801517351291832L =? '+0012345670123456701234567012345670' ... yes
+'%#-+.34o' % 12935167030485801517351291832L =? '+0012345670123456701234567012345670' ... yes
+u'%#-+.34o' % 12935167030485801517351291832L =? '+0012345670123456701234567012345670' ... yes
+'%#-+37.34o' % 12935167030485801517351291832L =? '+0012345670123456701234567012345670  ' ... yes
+u'%#-+37.34o' % 12935167030485801517351291832L =? '+0012345670123456701234567012345670  ' ... yes
+'%#+37.34o' % 12935167030485801517351291832L =? '  +0012345670123456701234567012345670' ... yes
+u'%#+37.34o' % 12935167030485801517351291832L =? '  +0012345670123456701234567012345670' ... yes
+'%.33o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+u'%.33o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+'%#.33o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+u'%#.33o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+'%#.32o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+u'%#.32o' % 12935167030485801517351291832L =? '012345670123456701234567012345670' ... yes
+'%034.33o' % 12935167030485801517351291832L =? '0012345670123456701234567012345670' ... yes
+u'%034.33o' % 12935167030485801517351291832L =? '0012345670123456701234567012345670' ... yes
+'%0#34.33o' % 12935167030485801517351291832L =? '0012345670123456701234567012345670' ... yes
+u'%0#34.33o' % 12935167030485801517351291832L =? '0012345670123456701234567012345670' ... yes
+'%o' % 1.2935167030485802e+28 =? '123456__________________________' ... yes
+u'%o' % 1.2935167030485802e+28 =? '123456__________________________' ... yes
+'%d' % 42 =? '42' ... yes
+u'%d' % 42 =? '42' ... yes
+'%d' % -42 =? '-42' ... yes
+u'%d' % -42 =? '-42' ... yes
+'%d' % 42L =? '42' ... yes
+u'%d' % 42L =? '42' ... yes
+'%d' % -42L =? '-42' ... yes
+u'%d' % -42L =? '-42' ... yes
+'%d' % 42.0 =? '42' ... yes
+u'%d' % 42.0 =? '42' ... yes
+'%#x' % 1 =? '0x1' ... yes
+u'%#x' % 1 =? '0x1' ... yes
+'%#x' % 1L =? '0x1' ... yes
+u'%#x' % 1L =? '0x1' ... yes
+'%#X' % 1 =? '0X1' ... yes
+u'%#X' % 1 =? '0X1' ... yes
+'%#X' % 1L =? '0X1' ... yes
+u'%#X' % 1L =? '0X1' ... yes
+'%#x' % 1.0 =? '0x1' ... yes
+u'%#x' % 1.0 =? '0x1' ... yes
+'%#o' % 1 =? '01' ... yes
+u'%#o' % 1 =? '01' ... yes
+'%#o' % 1L =? '01' ... yes
+u'%#o' % 1L =? '01' ... yes
+'%#o' % 0 =? '0' ... yes
+u'%#o' % 0 =? '0' ... yes
+'%#o' % 0L =? '0' ... yes
+u'%#o' % 0L =? '0' ... yes
+'%o' % 0 =? '0' ... yes
+u'%o' % 0 =? '0' ... yes
+'%o' % 0L =? '0' ... yes
+u'%o' % 0L =? '0' ... yes
+'%d' % 0 =? '0' ... yes
+u'%d' % 0 =? '0' ... yes
+'%d' % 0L =? '0' ... yes
+u'%d' % 0L =? '0' ... yes
+'%#x' % 0 =? '0x0' ... yes
+u'%#x' % 0 =? '0x0' ... yes
+'%#x' % 0L =? '0x0' ... yes
+u'%#x' % 0L =? '0x0' ... yes
+'%#X' % 0 =? '0X0' ... yes
+u'%#X' % 0 =? '0X0' ... yes
+'%#X' % 0L =? '0X0' ... yes
+u'%#X' % 0L =? '0X0' ... yes
+'%x' % 66 =? '42' ... yes
+u'%x' % 66 =? '42' ... yes
+'%x' % -66 =? '-42' ... yes
+u'%x' % -66 =? '-42' ... yes
+'%x' % 66L =? '42' ... yes
+u'%x' % 66L =? '42' ... yes
+'%x' % -66L =? '-42' ... yes
+u'%x' % -66L =? '-42' ... yes
+'%x' % 66.0 =? '42' ... yes
+u'%x' % 66.0 =? '42' ... yes
+'%o' % 34 =? '42' ... yes
+u'%o' % 34 =? '42' ... yes
+'%o' % -34 =? '-42' ... yes
+u'%o' % -34 =? '-42' ... yes
+'%o' % 34L =? '42' ... yes
+u'%o' % 34L =? '42' ... yes
+'%o' % -34L =? '-42' ... yes
+u'%o' % -34L =? '-42' ... yes
+'%o' % 34.0 =? '42' ... yes
+u'%o' % 34.0 =? '42' ... yes
+'%g' % 1.1 =? '1.1' ... yes
+'%#g' % 1.1 =? '1.10000' ... yes
+'%x' % <test.test_format.IntFails object at 0x056a3e6c> =? '0' ... yes
+u'%x' % <test.test_format.IntFails object at 0x056a3e6c> =? '0' ... yes
+Testing exceptions
+'abc %a' % 1 works? ... yes
+u'abc %\u3000' % 1 works? ... yes
+'%d' % '1' works? ... yes
+'%g' % '1' works? ... yes
+'no format' % '1' works? ... yes
+'no format' % u'1' works? ... yes
+u'no format' % '1' works? ... yes
+u'no format' % u'1' works? ... yes
+'%o' % 0L works? ... yes
+ok
+test_invalid_special_methods (test.test_format.FormatTest) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.243s
+
+OK
+BATCH-TEST test_format    PASS
+BATCH-TEST test_unicode   begin
+test_encode_decimal (test.test_unicode.CAPITest) ... ok
+test_encode_decimal_with_surrogates (test.test_unicode.CAPITest) ... ok
+test_from_format (test.test_unicode.CAPITest) ... skipped 'No module named _ctypes'
+test___contains__ (test.test_unicode.UnicodeTest) ... ok
+test__format__ (test.test_unicode.UnicodeTest) ... ok
+test_bug1001011 (test.test_unicode.UnicodeTest) ... ok
+test_capitalize (test.test_unicode.UnicodeTest) ... ok
+test_capitalize_wide_build (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_center (test.test_unicode.UnicodeTest) ... ok
+test_codecs (test.test_unicode.UnicodeTest) ... ok
+test_codecs_charmap (test.test_unicode.UnicodeTest) ... ok
+test_codecs_errors (test.test_unicode.UnicodeTest) ... ok
+test_codecs_idna (test.test_unicode.UnicodeTest) ... ok
+test_codecs_utf7 (test.test_unicode.UnicodeTest) ... ok
+test_codecs_utf8 (test.test_unicode.UnicodeTest) ... ok
+test_comparison (test.test_unicode.UnicodeTest) ... ok
+test_concatenation (test.test_unicode.UnicodeTest) ... ok
+test_constructor (test.test_unicode.UnicodeTest) ... ok
+test_contains (test.test_unicode.UnicodeTest) ... ok
+test_conversion (test.test_unicode.UnicodeTest) ... ok
+test_count (test.test_unicode.UnicodeTest) ... ok
+test_endswith (test.test_unicode.UnicodeTest) ... ok
+test_expandtabs (test.test_unicode.UnicodeTest) ... ok
+test_expandtabs_overflows_gracefully (test.test_unicode.UnicodeTest) ... ok
+test_extended_getslice (test.test_unicode.UnicodeTest) ... ok
+test_find (test.test_unicode.UnicodeTest) ... ok
+test_find_etc_raise_correct_error_messages (test.test_unicode.UnicodeTest) ... ok
+test_fixtype (test.test_unicode.UnicodeTest) ... ok
+test_floatformatting (test.test_unicode.UnicodeTest) ... ok
+test_format (test.test_unicode.UnicodeTest) ... ok
+test_format_auto_numbering (test.test_unicode.UnicodeTest) ... ok
+test_format_float (test.test_unicode.UnicodeTest) ... ok
+test_format_huge_item_number (test.test_unicode.UnicodeTest) ... ok
+test_format_huge_precision (test.test_unicode.UnicodeTest) ... ok
+test_format_huge_width (test.test_unicode.UnicodeTest) ... ok
+test_format_subclass (test.test_unicode.UnicodeTest) ... ok
+test_formatting (test.test_unicode.UnicodeTest) ... ok
+test_formatting_c_limits (test.test_unicode.UnicodeTest) ... ok
+test_formatting_huge_precision (test.test_unicode.UnicodeTest) ... ok
+test_formatting_huge_precision_c_limits (test.test_unicode.UnicodeTest) ... ok
+test_formatting_huge_width (test.test_unicode.UnicodeTest) ... ok
+test_free_after_iterating (test.test_unicode.UnicodeTest) ... ok
+test_hash (test.test_unicode.UnicodeTest) ... ok
+test_index (test.test_unicode.UnicodeTest) ... ok
+test_inplace_rewrites (test.test_unicode.UnicodeTest) ... ok
+test_isalnum (test.test_unicode.UnicodeTest) ... ok
+test_isalnum_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_isalpha (test.test_unicode.UnicodeTest) ... ok
+test_isalpha_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_isdecimal (test.test_unicode.UnicodeTest) ... ok
+test_isdecimal_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_isdigit (test.test_unicode.UnicodeTest) ... ok
+test_isdigit_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_islower (test.test_unicode.UnicodeTest) ... ok
+test_islower_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_isnumeric (test.test_unicode.UnicodeTest) ... ok
+test_isnumeric_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_isspace (test.test_unicode.UnicodeTest) ... ok
+test_isspace_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_issue8271 (test.test_unicode.UnicodeTest) ... ok
+test_istitle (test.test_unicode.UnicodeTest) ... ok
+test_istitle_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_isupper (test.test_unicode.UnicodeTest) ... ok
+test_isupper_non_bmp (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_join (test.test_unicode.UnicodeTest) ... ok
+test_literals (test.test_unicode.UnicodeTest) ... ok
+test_ljust (test.test_unicode.UnicodeTest) ... ok
+test_lower (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_mul (test.test_unicode.UnicodeTest) ... ok
+test_none_arguments (test.test_unicode.UnicodeTest) ... ok
+test_partition (test.test_unicode.UnicodeTest) ... ok
+test_printing (test.test_unicode.UnicodeTest) ... ok
+test_raiseMemError (test.test_unicode.UnicodeTest) ... ok
+test_replace (test.test_unicode.UnicodeTest) ... ok
+test_replace_overflow (test.test_unicode.UnicodeTest) ... ok
+test_repr (test.test_unicode.UnicodeTest) ... ok
+test_rfind (test.test_unicode.UnicodeTest) ... ok
+test_rindex (test.test_unicode.UnicodeTest) ... ok
+test_rjust (test.test_unicode.UnicodeTest) ... ok
+test_rpartition (test.test_unicode.UnicodeTest) ... ok
+test_rsplit (test.test_unicode.UnicodeTest) ... ok
+test_slice (test.test_unicode.UnicodeTest) ... ok
+test_split (test.test_unicode.UnicodeTest) ... ok
+test_splitlines (test.test_unicode.UnicodeTest) ... ok
+test_startswith (test.test_unicode.UnicodeTest) ... ok
+test_startswith_endswith_errors (test.test_unicode.UnicodeTest) ... ok
+test_strip (test.test_unicode.UnicodeTest) ... ok
+test_strip_whitespace (test.test_unicode.UnicodeTest) ... ok
+test_subscript (test.test_unicode.UnicodeTest) ... ok
+test_surrogates (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_swapcase (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_title (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_translate (test.test_unicode.UnicodeTest) ... ok
+test_ucs4 (test.test_unicode.UnicodeTest) ... ok
+test_unicode_repr (test.test_unicode.UnicodeTest) ... ok
+test_upper (test.test_unicode.UnicodeTest) ... skipped 'requires wide build'
+test_utf8_decode_invalid_sequences (test.test_unicode.UnicodeTest) ... ok
+test_utf8_decode_valid_sequences (test.test_unicode.UnicodeTest) ... ok
+test_zfill (test.test_unicode.UnicodeTest) ... ok
+
+----------------------------------------------------------------------
+Ran 99 tests in 30.383s
+
+OK (skipped=16)
+BATCH-TEST test_unicode   PASS
+BATCH-TEST test_os        begin
+BATCH-TEST test_os        FAIL:No module named mmap
+BATCH-TEST test_posix     begin
+testNoArgFunctions (test.test_posix.PosixTester) ... ERROR
+test_access (test.test_posix.PosixTester) ... ok
+test_chdir (test.test_posix.PosixTester) ... ERROR
+test_chflags (test.test_posix.PosixTester) ... skipped 'test needs os.chflags()'
+test_chown (test.test_posix.PosixTester) ... ERROR
+test_confstr (test.test_posix.PosixTester) ... skipped 'test needs posix.confstr()'
+test_dup (test.test_posix.PosixTester) ... ok
+test_dup2 (test.test_posix.PosixTester) ... ok
+test_fchown (test.test_posix.PosixTester) ... FAIL
+test_fdopen (test.test_posix.PosixTester) ... ok
+test_fdopen_directory (test.test_posix.PosixTester) ... FAIL
+test_fdopen_keeps_fd_open_on_errors (test.test_posix.PosixTester) ... ok
+test_fstat (test.test_posix.PosixTester) ... ok
+test_fstatvfs (test.test_posix.PosixTester) ... skipped 'test needs posix.fstatvfs()'
+test_ftruncate (test.test_posix.PosixTester) ... ok
+test_getcwd_long_pathnames (test.test_posix.PosixTester) ... skipped 'cannot create directory for testing'
+test_getgroups (test.test_posix.PosixTester) ... ERROR
+test_getresgid (test.test_posix.PosixTester) ... skipped 'test needs posix.getresgid()'
+test_getresuid (test.test_posix.PosixTester) ... skipped 'test needs posix.getresuid()'
+test_initgroups (test.test_posix.PosixTester) ... skipped 'test needs os.initgroups()'
+test_lchflags_regular_file (test.test_posix.PosixTester) ... skipped 'test needs os.lchflags()'
+test_lchflags_symlink (test.test_posix.PosixTester) ... skipped 'test needs os.lchflags()'
+test_lchown (test.test_posix.PosixTester) ... skipped 'test needs os.lchown()'
+test_lsdir (test.test_posix.PosixTester) ... skipped 'test needs posix.lsdir()'
+test_makedev (test.test_posix.PosixTester) ... skipped 'test needs posix.makedev()'
+test_osexlock (test.test_posix.PosixTester) ... FAIL
+ERROR
+test_osshlock (test.test_posix.PosixTester) ... FAIL
+ERROR
+test_path_with_null_byte (test.test_posix.PosixTester) ... ERROR
+ERROR
+ERROR
+test_path_with_null_unicode (test.test_posix.PosixTester) ... ERROR
+test_pipe (test.test_posix.PosixTester) ... ERROR
+test_putenv (test.test_posix.PosixTester) ... ERROR
+test_setresgid (test.test_posix.PosixTester) ... skipped 'test needs posix.setresgid()'
+test_setresgid_exception (test.test_posix.PosixTester) ... skipped 'test needs posix.setresgid()'
+test_setresuid (test.test_posix.PosixTester) ... skipped 'test needs posix.setresuid()'
+test_setresuid_exception (test.test_posix.PosixTester) ... skipped 'test needs posix.setresuid()'
+test_stat (test.test_posix.PosixTester) ... ERROR
+test_statvfs (test.test_posix.PosixTester) ... skipped 'test needs posix.statvfs()'
+test_strerror (test.test_posix.PosixTester) ... ERROR
+test_tempnam (test.test_posix.PosixTester) ... ERROR
+test_tmpfile (test.test_posix.PosixTester) ... ERROR
+test_umask (test.test_posix.PosixTester) ... ERROR
+test_utime (test.test_posix.PosixTester) ... ERROR
+test_initgroups (test.test_posix.PosixGroupsTester) ... skipped 'test needs posix.initgroups()'
+test_setgroups (test.test_posix.PosixGroupsTester) ... skipped 'test needs posix.setgroups()'
+
+======================================================================
+ERROR: testNoArgFunctions (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 53, in testNoArgFunctions
+    posix_func()
+OSError: [Errno 38] Function not implemented
+
+======================================================================
+ERROR: test_chdir (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 396, in test_chdir
+    posix.chdir(os.curdir)
+OSError: [Errno 2] No such file or directory: '.'
+
+======================================================================
+ERROR: test_chown (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 371, in test_chown
+    getattr(posix, 'stat', None))
+  File "RAM:Lib/test/test_posix.py", line 313, in _test_all_chown_common
+    chown_func(first_param, uid, gid)
+OSError: [Errno 1209] filesystem action type unknown: '@test_31_tmp'
+
+======================================================================
+ERROR: test_getgroups (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 578, in test_getgroups
+    ret = idg.close()
+IOError: [Errno 38] Function not implemented
+
+======================================================================
+ERROR: test_osexlock (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_osshlock (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_path_with_null_byte (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 625, in test_path_with_null_byte
+    test_support.unlink(fn)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_path_with_null_byte (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_path_with_null_byte (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_path_with_null_unicode (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_pipe (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_putenv (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_stat (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_strerror (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_tempnam (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_tmpfile (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_umask (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: test_utime (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 37, in tearDown
+    os.unlink(teardown_file)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+FAIL: test_fchown (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 382, in test_fchown
+    getattr(posix, 'fstat', None))
+  File "RAM:Lib/test/test_posix.py", line 314, in _test_all_chown_common
+    check_stat(uid, gid)
+  File "RAM:Lib/test/test_posix.py", line 308, in check_stat
+    self.assertEqual(stat.st_uid, uid)
+AssertionError: 65534 != 1000
+
+======================================================================
+FAIL: test_fdopen_directory (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 204, in test_fdopen_directory
+    self.assertEqual(e.errno, errno.EACCES)
+AssertionError: 2 != 13
+
+======================================================================
+FAIL: test_osexlock (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 224, in test_osexlock
+    os.O_WRONLY|os.O_EXLOCK|os.O_NONBLOCK)
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_osshlock (test.test_posix.PosixTester)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_posix.py", line 248, in test_osshlock
+    os.O_RDONLY|os.O_EXLOCK|os.O_NONBLOCK)
+AssertionError: OSError not raised
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.150s
+
+FAILED (failures=4, errors=18, skipped=19)
+BATCH-TEST test_posix     FAIL:multiple errors occurred
+BATCH-TEST test_tempfile  begin
+test_exports (test.test_tempfile.test_exports) ... ok
+test_get_six_char_str (test.test_tempfile.test__RandomNameSequence) ... ok
+test_many (test.test_tempfile.test__RandomNameSequence) ... ok
+test_process_awareness (test.test_tempfile.test__RandomNameSequence) ... skipped 'os.fork is required for this test'
+test_supports_iter (test.test_tempfile.test__RandomNameSequence) ... ok
+test_nonempty_list (test.test_tempfile.test__candidate_tempdir_list) ... ok
+test_wanted_dirs (test.test_tempfile.test__candidate_tempdir_list) ... ERROR
+test_no_files_left_behind (test.test_tempfile.TestGetDefaultTempdir) ... ok
+test_retval (test.test_tempfile.test__get_candidate_names) ... ok
+test_same_thing (test.test_tempfile.test__get_candidate_names) ... ok
+test_basic (test.test_tempfile.test__mkstemp_inner) ... ok
+test_basic_many (test.test_tempfile.test__mkstemp_inner) ... ok
+test_choose_directory (test.test_tempfile.test__mkstemp_inner) ... ok
+test_collision_with_existing_directory (test.test_tempfile.test__mkstemp_inner) ... ok
+test_collision_with_existing_file (test.test_tempfile.test__mkstemp_inner) ... ok
+test_file_mode (test.test_tempfile.test__mkstemp_inner) ... ok
+test_noinherit (test.test_tempfile.test__mkstemp_inner) ... skipped 'os.spawnl not available'
+test_non_directory (test.test_tempfile.test__mkstemp_inner) ... ok
+test_nonexisting_directory (test.test_tempfile.test__mkstemp_inner) ... ok
+test_read_only_directory (test.test_tempfile.test__mkstemp_inner) ... ERROR
+test_textmode (test.test_tempfile.test__mkstemp_inner) ... skipped 'text mode not available'
+test_sane_template (test.test_tempfile.test_gettempprefix) ... ok
+test_usable_template (test.test_tempfile.test_gettempprefix) ... ok
+test_directory_exists (test.test_tempfile.test_gettempdir) ... ok
+test_directory_writable (test.test_tempfile.test_gettempdir) ... ok
+test_same_thing (test.test_tempfile.test_gettempdir) ... ok
+test_basic (test.test_tempfile.test_mkstemp) ... FAIL
+test_choose_directory (test.test_tempfile.test_mkstemp) ... ok
+test_basic (test.test_tempfile.test_mkdtemp) ... ok
+test_basic_many (test.test_tempfile.test_mkdtemp) ... ok
+test_choose_directory (test.test_tempfile.test_mkdtemp) ... ok
+test_collision_with_existing_directory (test.test_tempfile.test_mkdtemp) ... ok
+test_collision_with_existing_file (test.test_tempfile.test_mkdtemp) ... ok
+test_mode (test.test_tempfile.test_mkdtemp) ... ok
+test_non_directory (test.test_tempfile.test_mkdtemp) ... ok
+test_nonexisting_directory (test.test_tempfile.test_mkdtemp) ... ok
+test_read_only_directory (test.test_tempfile.test_mkdtemp) ... FAIL
+test_basic (test.test_tempfile.test_mktemp) ... ok
+test_many (test.test_tempfile.test_mktemp) ... ok
+test_bad_mode (test.test_tempfile.test_NamedTemporaryFile) ... ERROR
+ERROR
+test_basic (test.test_tempfile.test_NamedTemporaryFile) ... ok
+test_context_manager (test.test_tempfile.test_NamedTemporaryFile) ... ok
+test_creates_named (test.test_tempfile.test_NamedTemporaryFile) ... ok
+test_del_on_close (test.test_tempfile.test_NamedTemporaryFile) ... ok
+test_dis_del_on_close (test.test_tempfile.test_NamedTemporaryFile) ... ok
+test_multiple_close (test.test_tempfile.test_NamedTemporaryFile) ... ok
+test_no_leak_fd (test.test_tempfile.test_NamedTemporaryFile) ... ERROR
+test_basic (test.test_tempfile.test_SpooledTemporaryFile) ... ok
+test_bound_methods (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_context_manager_after_rollover (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_context_manager_before_rollover (test.test_tempfile.test_SpooledTemporaryFile) ... ok
+test_context_manager_during_rollover (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_del_on_close (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_fileno (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_multiple_close_after_rollover (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_multiple_close_before_rollover (test.test_tempfile.test_SpooledTemporaryFile) ... ok
+test_properties (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_rewrite_small (test.test_tempfile.test_SpooledTemporaryFile) ... ok
+test_sparse (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_write_sequential (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_writelines (test.test_tempfile.test_SpooledTemporaryFile) ... ok
+test_writelines_sequential (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_xreadlines (test.test_tempfile.test_SpooledTemporaryFile) ... ERROR
+test_basic (test.test_tempfile.test_TemporaryFile) ... FAIL
+test_has_no_name (test.test_tempfile.test_TemporaryFile) ... ERROR
+test_multiple_close (test.test_tempfile.test_TemporaryFile) ... ERROR
+
+======================================================================
+ERROR: test_wanted_dirs (test.test_tempfile.test__candidate_tempdir_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 209, in test_wanted_dirs
+    self.assertIn(dirname, cand)
+  File "RAM:Lib/test/support/__init__.py", line 1098, in __exit__
+    del self._environ[k]
+  File "RAM:Lib/os.py", line 497, in __delitem__
+    unsetenv(key)
+OSError: [Errno 0] Error
+
+======================================================================
+ERROR: test_read_only_directory (test.test_tempfile.test__mkstemp_inner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 311, in test_read_only_directory
+    os.chmod(tempfile.tempdir, oldmode)
+  File "RAM:Lib/contextlib.py", line 35, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "RAM:Lib/test/test_tempfile.py", line 287, in _inside_empty_temp_dir
+    support.rmtree(dir)
+  File "RAM:Lib/test/support/__init__.py", line 307, in rmtree
+    _rmtree(path)
+  File "RAM:Lib/test/support/__init__.py", line 287, in _rmtree
+    _rmtree_inner(path)
+  File "RAM:Lib/test/support/__init__.py", line 286, in _rmtree_inner
+    _force_run(path, os.unlink, fullname)
+  File "RAM:Lib/test/support/__init__.py", line 211, in _force_run
+    return func(*args)
+OSError: [Errno 16] Device or resource busy: 'T:/tmpAGEV__/tmphjqwC2'
+
+======================================================================
+ERROR: test_bad_mode (test.test_tempfile.test_NamedTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 841, in test_bad_mode
+    tempfile.NamedTemporaryFile(mode=(), dir=dir)
+  File "RAM:Lib/tempfile.py", line 485, in NamedTemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/tmpa4HaRu/tmpggLOXN'
+
+======================================================================
+ERROR: test_bad_mode (test.test_tempfile.test_NamedTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/support/__init__.py", line 307, in rmtree
+    _rmtree(path)
+  File "RAM:Lib/test/support/__init__.py", line 287, in _rmtree
+    _rmtree_inner(path)
+  File "RAM:Lib/test/support/__init__.py", line 286, in _rmtree_inner
+    _force_run(path, os.unlink, fullname)
+  File "RAM:Lib/test/support/__init__.py", line 211, in _force_run
+    return func(*args)
+OSError: [Errno 16] Device or resource busy: 'T:/tmpa4HaRu/tmpggLOXN'
+
+======================================================================
+ERROR: test_no_leak_fd (test.test_tempfile.test_NamedTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 831, in test_no_leak_fd
+    self.assertRaises(ValueError, tempfile.NamedTemporaryFile)
+  File "RAM:Lib/unittest/case.py", line 473, in assertRaises
+    callableObj(*args, **kwargs)
+  File "RAM:Lib/tempfile.py", line 485, in NamedTemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/tmp_4mRTz'
+
+======================================================================
+ERROR: test_bound_methods (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 983, in test_bound_methods
+    write("a" * 35)
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/orTbDG'
+
+======================================================================
+ERROR: test_context_manager_after_rollover (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 1036, in test_context_manager_after_rollover
+    f.write('abc\n')
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/tmpEwQZMQ'
+
+======================================================================
+ERROR: test_context_manager_during_rollover (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 1023, in test_context_manager_during_rollover
+    f.write('abc\n')
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/tmpj4SDkO'
+
+======================================================================
+ERROR: test_del_on_close (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 882, in test_del_on_close
+    os.rmdir(dir)
+OSError: [Errno 1216] directory not empty: 'T:/tmpROohzc'
+
+======================================================================
+ERROR: test_fileno (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 947, in test_fileno
+    self.assertTrue(f.fileno() > 0)
+  File "RAM:Lib/tempfile.py", line 581, in fileno
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/Ht_uMm'
+
+======================================================================
+ERROR: test_multiple_close_after_rollover (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 965, in test_multiple_close_after_rollover
+    f.write('abc\n')
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/tmp9bGKGu'
+
+======================================================================
+ERROR: test_properties (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 999, in test_properties
+    f.write(b'x')
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/tmpcqzYLb'
+
+======================================================================
+ERROR: test_sparse (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 940, in test_sparse
+    f.write('x')
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/4N7kVf'
+
+======================================================================
+ERROR: test_write_sequential (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 902, in test_write_sequential
+    f.write('x')
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/QwO0vy'
+
+======================================================================
+ERROR: test_writelines_sequential (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 919, in test_writelines_sequential
+    f.write(b'x')
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/o7umvf'
+
+======================================================================
+ERROR: test_xreadlines (test.test_tempfile.test_SpooledTemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 928, in test_xreadlines
+    f.write(b'x\ny')
+  File "RAM:Lib/tempfile.py", line 632, in write
+    self._check(file)
+  File "RAM:Lib/tempfile.py", line 542, in _check
+    self.rollover()
+  File "RAM:Lib/tempfile.py", line 547, in rollover
+    newfile = self._file = TemporaryFile(*self._TemporaryFileArgs)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/UlUlFB'
+
+======================================================================
+ERROR: test_has_no_name (test.test_tempfile.test_TemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 1065, in test_has_no_name
+    f = tempfile.TemporaryFile(dir=dir)
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/tmpjsUOqw/tmpY2WIky'
+
+======================================================================
+ERROR: test_multiple_close (test.test_tempfile.test_TemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 1081, in test_multiple_close
+    f = tempfile.TemporaryFile()
+  File "RAM:Lib/tempfile.py", line 518, in TemporaryFile
+    _os.unlink(name)
+OSError: [Errno 16] Device or resource busy: 'T:/tmpW2qhPE'
+
+======================================================================
+FAIL: test_basic (test.test_tempfile.test_mkstemp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 573, in test_basic
+    self.do_create(dir=".")
+  File "RAM:Lib/test/test_tempfile.py", line 558, in do_create
+    self.failOnException("mkstemp")
+  File "RAM:Lib/test/test_tempfile.py", line 48, in failOnException
+    self.fail("%s raised %s: %s" % (what, ei[0], ei[1]))
+AssertionError: mkstemp raised <type 'exceptions.OSError'>: [Errno 2] No such file or directory: './obLnQ7'
+
+======================================================================
+FAIL: test_read_only_directory (test.test_tempfile.test_mkdtemp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 307, in test_read_only_directory
+    self.make_temp()
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_basic (test.test_tempfile.test_TemporaryFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_tempfile.py", line 1060, in test_basic
+    self.failOnException("TemporaryFile")
+  File "RAM:Lib/test/test_tempfile.py", line 48, in failOnException
+    self.fail("%s raised %s: %s" % (what, ei[0], ei[1]))
+AssertionError: TemporaryFile raised <type 'exceptions.OSError'>: [Errno 16] Device or resource busy: 'T:/tmp7lPEnp'
+
+----------------------------------------------------------------------
+Ran 66 tests in 0.803s
+
+FAILED (failures=3, errors=18, skipped=3)
+BATCH-TEST test_tempfile  FAIL:multiple errors occurred
+BATCH-TEST test_file      begin
+testAttributes (test.test_file.CAutoFileTests) ... ERROR
+testErrors (test.test_file.CAutoFileTests) ... ERROR
+testMethods (test.test_file.CAutoFileTests) ... ERROR
+testReadWhenWriting (test.test_file.CAutoFileTests) ... ERROR
+testReadinto (test.test_file.CAutoFileTests) ... ERROR
+testReadinto_text (test.test_file.CAutoFileTests) ... ERROR
+ERROR
+testWeakRefs (test.test_file.CAutoFileTests) ... ERROR
+testWritelinesIntegers (test.test_file.CAutoFileTests) ... ERROR
+testWritelinesIntegersUserList (test.test_file.CAutoFileTests) ... ERROR
+testWritelinesNonString (test.test_file.CAutoFileTests) ... ERROR
+testWritelinesUserList (test.test_file.CAutoFileTests) ... ERROR
+testAttributes (test.test_file.PyAutoFileTests) ... ERROR
+testErrors (test.test_file.PyAutoFileTests) ... ERROR
+testMethods (test.test_file.PyAutoFileTests) ... ERROR
+testReadWhenWriting (test.test_file.PyAutoFileTests) ... ERROR
+testReadinto (test.test_file.PyAutoFileTests) ... ERROR
+testReadinto_text (test.test_file.PyAutoFileTests) ... ERROR
+ERROR
+testWeakRefs (test.test_file.PyAutoFileTests) ... ERROR
+testWritelinesIntegers (test.test_file.PyAutoFileTests) ... ERROR
+testWritelinesIntegersUserList (test.test_file.PyAutoFileTests) ... ERROR
+testWritelinesNonString (test.test_file.PyAutoFileTests) ... ERROR
+testWritelinesUserList (test.test_file.PyAutoFileTests) ... ERROR
+testBadModeArgument (test.test_file.COtherFileTests) ... ERROR
+testIteration (test.test_file.COtherFileTests) ... ERROR
+testModeStrings (test.test_file.COtherFileTests) ... ERROR
+testSetBufferSize (test.test_file.COtherFileTests) ... ERROR
+testTruncateOnWindows (test.test_file.COtherFileTests) ... ERROR
+testBadModeArgument (test.test_file.PyOtherFileTests) ... ERROR
+testIteration (test.test_file.PyOtherFileTests) ... ERROR
+testModeStrings (test.test_file.PyOtherFileTests) ... ERROR
+testSetBufferSize (test.test_file.PyOtherFileTests) ... ERROR
+testTruncateOnWindows (test.test_file.PyOtherFileTests) ... FAIL
+ERROR
+
+======================================================================
+ERROR: testAttributes (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testErrors (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testMethods (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testReadWhenWriting (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testReadinto (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testReadinto_text (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 59, in testReadinto_text
+    self.f = self.open(TESTFN, 'r')
+IOError: could not determine default encoding
+
+======================================================================
+ERROR: testReadinto_text (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWeakRefs (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWritelinesIntegers (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWritelinesIntegersUserList (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWritelinesNonString (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWritelinesUserList (test.test_file.CAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testAttributes (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testErrors (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testMethods (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testReadWhenWriting (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testReadinto (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testReadinto_text (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 59, in testReadinto_text
+    self.f = self.open(TESTFN, 'r')
+  File "RAM:Lib/_pyio.py", line 228, in open
+    text = TextIOWrapper(buffer, encoding, errors, newline, line_buffering)
+  File "RAM:Lib/_pyio.py", line 1498, in __init__
+    raise ValueError("invalid encoding: %r" % encoding)
+ValueError: invalid encoding: None
+
+======================================================================
+ERROR: testReadinto_text (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWeakRefs (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWritelinesIntegers (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWritelinesIntegersUserList (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWritelinesNonString (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testWritelinesUserList (test.test_file.PyAutoFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 28, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testBadModeArgument (test.test_file.COtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testIteration (test.test_file.COtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testModeStrings (test.test_file.COtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testSetBufferSize (test.test_file.COtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testTruncateOnWindows (test.test_file.COtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testBadModeArgument (test.test_file.PyOtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testIteration (test.test_file.PyOtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testModeStrings (test.test_file.PyOtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testSetBufferSize (test.test_file.PyOtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+ERROR: testTruncateOnWindows (test.test_file.PyOtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 148, in tearDown
+    support.unlink(TESTFN)
+  File "RAM:Lib/test/support/__init__.py", line 292, in unlink
+    _unlink(filename)
+OSError: [Errno 16] Device or resource busy: '@test_31_tmp'
+
+======================================================================
+FAIL: testTruncateOnWindows (test.test_file.PyOtherFileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_file.py", line 214, in testTruncateOnWindows
+    self.fail("File pos after ftruncate wrong %d" % f.tell())
+AssertionError: File pos after ftruncate wrong -1
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.340s
+
+FAILED (failures=1, errors=34)
+BATCH-TEST test_file      FAIL:multiple errors occurred
+BATCH-TEST test_shutil    begin
+test_copyfile_named_pipe (test.test_shutil.TestShutil) ... skipped 'requires os.mkfifo()'
+test_copystat_handles_harmless_chflags_errors (test.test_shutil.TestShutil) ... skipped 'requires os.chflags, EOPNOTSUPP & ENOTSUP'
+test_copytree_named_pipe (test.test_shutil.TestShutil) ... skipped 'requires os.mkfifo()'
+test_copytree_simple (test.test_shutil.TestShutil) ... ok
+test_copytree_with_exclude (test.test_shutil.TestShutil) ... ok
+test_dont_copy_file_onto_link_to_itself (test.test_shutil.TestShutil) ... ERROR
+test_make_archive (test.test_shutil.TestShutil) ... ok
+test_make_archive_cwd (test.test_shutil.TestShutil) ... ok
+test_make_archive_owner_group (test.test_shutil.TestShutil) ... ERROR
+test_make_tarball (test.test_shutil.TestShutil) ... ERROR
+ERROR
+test_make_tarfile_in_curdir (test.test_shutil.TestShutil) ... ERROR
+test_make_zipfile (test.test_shutil.TestShutil) ... FAIL
+ERROR
+test_make_zipfile_in_curdir (test.test_shutil.TestShutil) ... ok
+test_on_error (test.test_shutil.TestShutil) ... ERROR
+test_register_archive_format (test.test_shutil.TestShutil) ... ok
+test_rmtree_dont_delete_file (test.test_shutil.TestShutil) ... ok
+test_rmtree_errors (test.test_shutil.TestShutil) ... ok
+test_rmtree_on_symlink (test.test_shutil.TestShutil) ... ERROR
+test_tarfile_root_owner (test.test_shutil.TestShutil) ... ERROR
+test_tarfile_vs_tar (test.test_shutil.TestShutil) ... skipped 'Need the tar command to run'
+test_unzip_zipfile (test.test_shutil.TestShutil) ... skipped 'Need the unzip command to run'
+test_zipfile_vs_zip (test.test_shutil.TestShutil) ... skipped 'Need the zip command to run'
+test_destinsrc_false_negative (test.test_shutil.TestMove) ... ERROR
+test_destinsrc_false_positive (test.test_shutil.TestMove) ... ERROR
+test_dont_move_dir_in_itself (test.test_shutil.TestMove) ... ok
+test_existing_file_inside_dest_dir (test.test_shutil.TestMove) ... ok
+test_move_dir (test.test_shutil.TestMove) ... ok
+test_move_dir_altsep_to_dir (test.test_shutil.TestMove) ... skipped 'requires os.path.altsep'
+test_move_dir_other_fs (test.test_shutil.TestMove) ... ok
+test_move_dir_sep_to_dir (test.test_shutil.TestMove) ... ok
+test_move_dir_to_dir (test.test_shutil.TestMove) ... ok
+test_move_dir_to_dir_other_fs (test.test_shutil.TestMove) ... ok
+test_move_file (test.test_shutil.TestMove) ... ok
+test_move_file_other_fs (test.test_shutil.TestMove) ... ok
+test_move_file_to_dir (test.test_shutil.TestMove) ... ok
+test_move_file_to_dir_other_fs (test.test_shutil.TestMove) ... ok
+test_move_dir_caseinsensitive (test.test_shutil.TestCopyFile) ... ERROR
+test_w_dest_close_fails (test.test_shutil.TestCopyFile) ... ok
+test_w_dest_open_fails (test.test_shutil.TestCopyFile) ... ok
+test_w_source_close_fails (test.test_shutil.TestCopyFile) ... ok
+test_w_source_open_fails (test.test_shutil.TestCopyFile) ... ok
+
+======================================================================
+ERROR: test_dont_copy_file_onto_link_to_itself (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 273, in test_dont_copy_file_onto_link_to_itself
+    os.mkdir(TESTFN)
+OSError: [Errno 17] File exists: '@test_31_tmp'
+
+======================================================================
+ERROR: test_make_archive_owner_group (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 561, in test_make_archive_owner_group
+    group = grp.getgrgid(0)[0]
+KeyError: 'getgrgid(): gid not found: 0'
+
+======================================================================
+ERROR: test_make_tarball (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 389, in test_make_tarball
+    tarball = make_archive(rel_base_name, 'gztar', root_dir, '.')
+  File "RAM:Lib/shutil.py", line 595, in make_archive
+    filename = func(base_name, base_dir, **kwargs)
+  File "RAM:Lib/shutil.py", line 419, in _make_tarball
+    tar.add(base_dir, filter=_set_uid_gid)
+  File "RAM:Lib/tarfile.py", line 2009, in add
+    tarinfo = self.gettarinfo(name, arcname)
+  File "RAM:Lib/tarfile.py", line 1881, in gettarinfo
+    statres = os.lstat(name)
+OSError: [Errno 2] No such file or directory: '.'
+
+======================================================================
+ERROR: test_make_tarball (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 53, in tearDown
+    shutil.rmtree(d, os.name in ('nt', 'cygwin'))
+  File "RAM:Lib/shutil.py", line 262, in rmtree
+    onerror(os.listdir, path, sys.exc_info())
+  File "RAM:Lib/shutil.py", line 260, in rmtree
+    names = os.listdir(path)
+OSError: [Errno 2] No such file or directory: 'T:/tmpm8PzrE'
+
+======================================================================
+ERROR: test_make_tarfile_in_curdir (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 627, in test_make_tarfile_in_curdir
+    self.assertEqual(make_archive('test', 'tar'), 'test.tar')
+  File "RAM:Lib/shutil.py", line 595, in make_archive
+    filename = func(base_name, base_dir, **kwargs)
+  File "RAM:Lib/shutil.py", line 419, in _make_tarball
+    tar.add(base_dir, filter=_set_uid_gid)
+  File "RAM:Lib/tarfile.py", line 2009, in add
+    tarinfo = self.gettarinfo(name, arcname)
+  File "RAM:Lib/tarfile.py", line 1881, in gettarinfo
+    statres = os.lstat(name)
+OSError: [Errno 2] No such file or directory: '.'
+
+======================================================================
+ERROR: test_make_zipfile (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 53, in tearDown
+    shutil.rmtree(d, os.name in ('nt', 'cygwin'))
+  File "RAM:Lib/shutil.py", line 262, in rmtree
+    onerror(os.listdir, path, sys.exc_info())
+  File "RAM:Lib/shutil.py", line 260, in rmtree
+    names = os.listdir(path)
+OSError: [Errno 2] No such file or directory: 'T:/tmpOAZFAR'
+
+======================================================================
+ERROR: test_on_error (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 89, in test_on_error
+    os.mkdir(TESTFN)
+OSError: [Errno 17] File exists: '@test_31_tmp'
+
+======================================================================
+ERROR: test_rmtree_on_symlink (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 303, in test_rmtree_on_symlink
+    os.mkdir(TESTFN)
+OSError: [Errno 17] File exists: '@test_31_tmp'
+
+======================================================================
+ERROR: test_tarfile_root_owner (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 588, in test_tarfile_root_owner
+    group = grp.getgrgid(0)[0]
+KeyError: 'getgrgid(): gid not found: 0'
+
+======================================================================
+ERROR: test_destinsrc_false_negative (test.test_shutil.TestMove)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 782, in test_destinsrc_false_negative
+    os.mkdir(TESTFN)
+OSError: [Errno 17] File exists: '@test_31_tmp'
+
+======================================================================
+ERROR: test_destinsrc_false_positive (test.test_shutil.TestMove)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 794, in test_destinsrc_false_positive
+    os.mkdir(TESTFN)
+OSError: [Errno 17] File exists: '@test_31_tmp'
+
+======================================================================
+ERROR: test_move_dir_caseinsensitive (test.test_shutil.TestCopyFile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 920, in test_move_dir_caseinsensitive
+    shutil.move(self.src_dir, dst_dir)
+  File "RAM:Lib/shutil.py", line 310, in move
+    os.rename(src, dst)
+OSError: [Errno 2] No such file or directory
+
+======================================================================
+FAIL: test_make_zipfile (test.test_shutil.TestShutil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "RAM:Lib/test/test_shutil.py", line 487, in test_make_zipfile
+    'outer'])
+AssertionError: Lists differ: [] != ['dist/', 'dist/file1', 'dist/...
+
+Second list contains 7 additional elements.
+First extra element 0:
+'dist/'
+
+- []
++ ['dist/',
++  'dist/file1',
++  'dist/file2',
++  'dist/sub/',
++  'dist/sub/file3',
++  'dist/sub2/',
++  'outer']
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.430s
+
+FAILED (failures=1, errors=12, skipped=7)
+BATCH-TEST test_shutil    FAIL:multiple errors occurred
+BATCH-SUMMARY pass=4 total=10
+BATCH-DONE

@@ -1,0 +1,36 @@
+--- Modules/main.c	2020-04-19 21:13:39.000000000 +0000
++++ Modules/main.c	2026-12-27 06:05:45.476195248 +0000
+@@ -18,6 +18,10 @@
+ #endif
+ #endif
+ 
++#ifdef __AROS__
++#include "aros_glue.h"   /* bsdsocket.library bring-up for the interpreter */
++#endif
++
+ #if (defined(PYOS_OS2) && !defined(PYCC_GCC)) || defined(MS_WINDOWS)
+ #define PYTHONHOMEHELP "<prefix>\\lib"
+ #else
+@@ -548,7 +552,22 @@
+ #else
+     Py_SetProgramName(argv[0]);
+ #endif
++#ifdef __AROS__
++    /* AROS: bring up bsdsocket.library before the interpreter exists so
++       that time.sleep()/select()/socket users never see an unopened
++       library.  Failure is non-fatal: the network stack is simply absent
++       and socket-using code degrades to errors, like on any Amiga. */
++    if (Py_GETENV("PYAROSDBG"))
++        fprintf(stderr, "PYAROS-DBG: before NetInit\n");
++    PyAROS_NetInit();
++    if (Py_GETENV("PYAROSDBG"))
++        fprintf(stderr, "PYAROS-DBG: after NetInit (rc-independent)\n");
++#endif /* __AROS__ */
++    if (Py_GETENV("PYAROSDBG"))
++        fprintf(stderr, "PYAROS-DBG: before Py_Initialize\n");
+     Py_Initialize();
++    if (Py_GETENV("PYAROSDBG"))
++        fprintf(stderr, "PYAROS-DBG: after Py_Initialize\n");
+ 
+     if (Py_VerboseFlag ||
+         (command == NULL && filename == NULL && module == NULL && stdin_is_interactive)) {

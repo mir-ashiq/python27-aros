@@ -1,0 +1,16 @@
+--- Modules/posixmodule.c	2020-04-19 21:13:39.000000000 +0000
++++ Modules/posixmodule.c	2026-12-26 17:23:54.000000000 +0000
+@@ -104,7 +104,12 @@
+ 
+ /* Various compilers have only certain posix functions */
+ /* XXX Gosh I wish these were all moved into pyconfig.h */
+-#if defined(PYCC_VACPP) && defined(PYOS_OS2)
++#if defined(__AROS__) && !defined(HAVE_CONFIG_H_FALLBACK_AROS)
++/* AROS: the "all other compilers" fallback below assumes a configure-less
++   Unix build and force-defines HAVE_FORK etc. -- wrong for AROS, where the
++   hand-written pyconfig (AROS/pyconfig-aros.h) is the authority and there
++   is no fork().  Skip the whole compiler-fixup chain. */
++#elif defined(PYCC_VACPP) && defined(PYOS_OS2)
+ #include <process.h>
+ #else
+ #if defined(__WATCOMC__) && !defined(__QNX__)           /* Watcom compiler */

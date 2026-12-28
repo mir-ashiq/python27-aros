@@ -1,0 +1,42 @@
+PY64-D6: start
+PY64-D6: smoke returned
+FULL-STARTUP-OK
+VER 2.7.18 (default, Dec 27 2026, 05:54:54) [AROS GCC]
+PY64-D6: PYDBG.LOG follows:
+PYAROS-DBG: Py_Main enter argc=4
+PYAROS-DBG: argv[0]=SYS:Python/python
+PYAROS-DBG: argv[1]=-B
+PYAROS-DBG: argv[2]=-c
+PYAROS-DBG: argv[3]=print 'FULL-STARTUP-OK'; import sys; print 'VER', sys.version
+PYAROS-DBG: before NetInit
+PYAROS-DBG: after NetInit (rc-independent)
+PYAROS-DBG: before Py_Initialize
+PYAROS-DBG: stage: env+flags
+PYAROS-DBG: stage: random-init done
+PYAROS-DBG: stage: before InterpreterState_New
+PYAROS-DBG: stage: threadstate-swap done
+PYAROS-DBG: stage: types-inited
+PYAROS-DBG: stage: unicode-inited
+PYAROS-DBG: stage: builtin-inited
+PYAROS-DBG: stage: before _PySys_Init
+PYAROS-DBG: stage: sys-inited
+PYAROS-DBG: stage: before getpath+setpath
+PYAROS-DBG: stage: syspath-set
+PYAROS-DBG: stage: import-init done
+PYAROS-DBG: stage: exc-init done
+PYAROS-DBG: stage: hooks-init done
+PYAROS-DBG: stage: initsigs done
+PYAROS-DBG: stage: before initmain
+PYAROS-DBG: stage: initmain done
+PYAROS-DBG: stage: initsite done
+PYAROS-DBG: after Py_Initialize
+Directory "RAM:" on Sunday 12/27/26:
+Clipboards                   Dir ---rwed Today       05:58:18
+T                            Dir ---rwed Today       05:58:19
+ENV                          Dir ---rwed Today       05:58:24
+Fonts                        Dir ---rwed Today       05:58:18
+Lib                          Dir ---rwed Today       05:58:24
+st64.log                      71 ---rwed Today       05:58:26
+PYDBG.LOG                    966 ---rwed Today       05:58:26
+2 files - 5 directories - 8 blocks used
+PY64-D6: end

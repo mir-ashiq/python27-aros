@@ -1,0 +1,38 @@
+PROBE-HEADER platform=aros pyver=2.7.18 argv0=PYDISK:Python/probe_aros_64.py
+PROBE sanity: int/str/dict ops               PASS   
+PROBE sanity: compile+eval                   PASS   
+PROBE sanity: site imported                  PASS   
+PROBE A1b: %.0f of -0.1 is -0                PASS   '-0'
+PROBE A1b: repr(-0.0) is -0.0                PASS   '-0.0'
+PROBE A1b: str(-0.0) is -0.0                 PASS   '-0.0'
+PROBE A1b: %f of -0.0 is -0.000000           PASS   '-0.000000'
+PROBE A1b: %e of -0.0 is -0.000000e+00       PASS   '-0.000000e+00'
+PROBE A1b: %g of -0.0 is -0                  PASS   '-0'
+PROBE A1b: float(-0.0) keeps sign            PASS   -1.0
+PROBE A1: %f of +inf is inf                  PASS   'inf'
+PROBE A1: %f of -inf is -inf                 PASS   '-inf'
+PROBE A1: %f of nan is nan                   PASS   'nan'
+PROBE A2: %.30f of 0.1 exact dtoa            PASS   '0.100000000000000005551115123126'
+PROBE repr(0.1) is 0.1                       PASS   '0.1'
+PROBE repr(1e16) is 1e+16                    PASS   '1e+16'
+PROBE B1: open(O_CREAT,400) mode kept        PASS   stat=0400
+PROBE B1: open(O_CREAT,444) mode kept        PASS   stat=0444
+PROBE B1: open(O_CREAT,644) mode kept        PASS   stat=0644
+PROBE B1: open(O_CREAT,600) mode kept        PASS   stat=0600
+PROBE B: write-read-unlink roundtrip         PASS   'hello-aros'
+PROBE B2: read on w-only raises IOError      PASS   IOError
+PROBE B: tempfile.gettempdir+mkstemp usable  PASS   T:
+PROBE import: array                          PASS   
+PROBE import: itertools                      PASS   
+PROBE import: math                           PASS   
+PROBE import: string                         PASS   
+PROBE import: operator                       PASS   
+PROBE import: collections                    PASS   
+PROBE import: thread                         PASS   
+PROBE import: time                           PASS   
+PROBE import: errno                          PASS   
+PROBE import: fcntl                          PASS   
+PROBE import: socket                         PASS   
+PROBE-SUMMARY pass=34 fail=0
+PROBE-DONE
+PROBE-LOGS PYDISK:probe-postfix.log AUX:

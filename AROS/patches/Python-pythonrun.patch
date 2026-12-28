@@ -1,0 +1,130 @@
+--- Python/pythonrun.c	2020-04-19 21:13:39.000000000 +0000
++++ Python/pythonrun.c	2026-12-27 06:05:33.899141216 +0000
+@@ -159,6 +159,15 @@
+ }
+ 
+ void
++
++/* AROS debugging helper: stage trace for the classic-AROS hang analysis. */
++#ifdef __AROS__
++#define PYAROS_DBG(s) do { if (Py_GETENV("PYAROSDBG")) \
++        fprintf(stderr, "PYAROS-DBG: %s\n", (s)); } while (0)
++#else
++#define PYAROS_DBG(s)
++#endif
++
+ Py_InitializeEx(int install_sigs)
+ {
+     PyInterpreterState *interp;
+@@ -198,8 +207,11 @@
+     if ((p = Py_GETENV("PYTHONHASHSEED")) && *p != '\0')
+         Py_HashRandomizationFlag = add_flag(Py_HashRandomizationFlag, p);
+ 
++    PYAROS_DBG("stage: env+flags");
+     _PyRandom_Init();
++    PYAROS_DBG("stage: random-init done");
+ 
++    PYAROS_DBG("stage: before InterpreterState_New");
+     interp = PyInterpreterState_New();
+     if (interp == NULL)
+         Py_FatalError("Py_Initialize: can't make first interpreter");
+@@ -208,6 +220,7 @@
+     if (tstate == NULL)
+         Py_FatalError("Py_Initialize: can't make first thread");
+     (void) PyThreadState_Swap(tstate);
++    PYAROS_DBG("stage: threadstate-swap done");
+ 
+     _Py_ReadyTypes();
+ 
+@@ -224,6 +237,7 @@
+         Py_FatalError("Py_Initialize: can't init bytearray");
+ 
+     _PyFloat_Init();
++    PYAROS_DBG("stage: types-inited");
+ 
+     interp->modules = PyDict_New();
+     if (interp->modules == NULL)
+@@ -237,7 +251,9 @@
+     _PyUnicode_Init();
+ #endif
+ 
++    PYAROS_DBG("stage: unicode-inited");
+     bimod = _PyBuiltin_Init();
++    PYAROS_DBG("stage: builtin-inited");
+     if (bimod == NULL)
+         Py_FatalError("Py_Initialize: can't initialize __builtin__");
+     interp->builtins = PyModule_GetDict(bimod);
+@@ -245,7 +261,9 @@
+         Py_FatalError("Py_Initialize: can't initialize builtins dict");
+     Py_INCREF(interp->builtins);
+ 
++    PYAROS_DBG("stage: before _PySys_Init");
+     sysmod = _PySys_Init();
++    PYAROS_DBG("stage: sys-inited");
+     if (sysmod == NULL)
+         Py_FatalError("Py_Initialize: can't initialize sys");
+     interp->sysdict = PyModule_GetDict(sysmod);
+@@ -253,23 +271,29 @@
+         Py_FatalError("Py_Initialize: can't initialize sys dict");
+     Py_INCREF(interp->sysdict);
+     _PyImport_FixupExtension("sys", "sys");
++    PYAROS_DBG("stage: before getpath+setpath");
+     PySys_SetPath(Py_GetPath());
++    PYAROS_DBG("stage: syspath-set");
+     PyDict_SetItemString(interp->sysdict, "modules",
+                          interp->modules);
+ 
+     _PyImport_Init();
++    PYAROS_DBG("stage: import-init done");
+ 
+     /* initialize builtin exceptions */
+     _PyExc_Init();
++    PYAROS_DBG("stage: exc-init done");
+     _PyImport_FixupExtension("exceptions", "exceptions");
+ 
+     /* phase 2 of builtins */
+     _PyImport_FixupExtension("__builtin__", "__builtin__");
+ 
+     _PyImportHooks_Init();
++    PYAROS_DBG("stage: hooks-init done");
+ 
+     if (install_sigs)
+         initsigs(); /* Signal handling stuff, including initintr() */
++        PYAROS_DBG("stage: initsigs done");
+ 
+     /* Initialize warnings. */
+     _PyWarnings_Init();
+@@ -280,7 +304,9 @@
+         Py_XDECREF(warnings_module);
+     }
+ 
++    PYAROS_DBG("stage: before initmain");
+     initmain(); /* Module __main__ */
++    PYAROS_DBG("stage: initmain done");
+ 
+     /* auto-thread-state API, if available */
+ #ifdef WITH_THREAD
+@@ -289,6 +315,7 @@
+ 
+     if (!Py_NoSiteFlag)
+         initsite(); /* Module site */
++        PYAROS_DBG("stage: initsite done");
+ 
+     if ((p = Py_GETENV("PYTHONIOENCODING")) && *p != '\0') {
+         p = icodeset = codeset = strdup(p);
+@@ -346,6 +373,15 @@
+     }
+ #endif
+ 
++#ifdef __AROS__
++    /* AROS without langinfo (classic i386 SDK): default the filesystem
++       encoding to UTF-8 so sys.getfilesystemencoding() never returns
++       None (Lib/test/support needs it at import time; the x86_64 SDK
++       derives it from nl_langinfo(CODESET) and also gets UTF-8). */
++    if (Py_FileSystemDefaultEncoding == NULL)
++        Py_FileSystemDefaultEncoding = "utf-8";
++#endif
++
+ #ifdef MS_WINDOWS
+     if (!overridden) {
+         icodeset = ibuf;

@@ -1,0 +1,30 @@
+--- Modules/posixmodule.c	2026-12-28 05:54:36.199853265 +0000
++++ Modules/posixmodule.c	2026-12-28 05:54:02.174768914 +0000
+@@ -6639,6 +6639,27 @@
+     Py_END_ALLOW_THREADS
+     if (fd < 0)
+         return posix_error_with_allocated_filename(file);
++#ifdef __AROS__
++    /* AROSC's open() applies the requested creation mode through
++     * SetProtection() only when the umask-filtered mode still contains
++     * the owner-write bit (see the gate in AROS
++     * compiler/crt/posixc/__fdesc.c, O_CREAT path).  Modes without the
++     * owner-write bit are silently dropped and the file ends up with
++     * the AmigaDOS default protection (stat reports 0700); the classic
++     * (ABIv0) libc additionally fails to round-trip even the
++     * owner-write modes through stat (0644/0600 also read back as 0700
++     * there).  Apply the mode ourselves for every O_CREAT: AROSC
++     * chmod() maps the full mode faithfully on both SDKs (prot_u2a in
++     * compiler/crt/posixc/chmod.c round-trips through __prot_a2u in
++     * __stat.c, as demonstrated by the file-semantics harness in this
++     * port's evidence/ directory).  Failure to apply the bits is not
++     * fatal for the open itself.
++     */
++    if (flag & O_CREAT) {
++        if (chmod(file, mode & 07777) < 0)
++            errno = 0;
++    }
++#endif
+     PyMem_Free(file);
+     return PyInt_FromLong((long)fd);
+ }

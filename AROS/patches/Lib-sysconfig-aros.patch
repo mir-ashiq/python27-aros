@@ -1,0 +1,36 @@
+--- Lib/sysconfig.py	2020-04-19 21:13:39.000000000 +0000
++++ Lib/sysconfig.py	2026-12-28 05:47:39.846821729 +0000
+@@ -355,9 +355,33 @@
+     with open('pybuilddir.txt', 'w') as f:
+         f.write(pybuilddir)
+ 
++def _aros_build_time_vars():
++    """Build-time variables for the AROS static port (no configure stage).
++
++    CPython's configure/make generates Lib/_sysconfigdata.py on hosted
++    builds; the AROS port is built by AROS/Makefile.aros with a
++    hand-written pyconfig (AROS/pyconfig-aros.h), so there is no
++    generated _sysconfigdata module.  Supplying the variables inline
++    keeps site.py's sysconfig lookups (userbase and friends) working at
++    interpreter startup.  A committed Lib/_sysconfigdata.py would break
++    the Linux host build of this same tree (it would shadow the
++    generated module during `make sharedmods`) -- hence this guard
++    instead of a committed Lib/ module.
++    """
++    return {
++        'srcdir': 'PROGDIR:', 'prefix': 'PROGDIR:',
++        'exec_prefix': 'PROGDIR:', 'userbase': 'PROGDIR:',
++        'LIBDEST': 'PROGDIR:Lib', 'BINLIBDEST': 'PROGDIR:Lib',
++        'INCLUDEPY': 'PROGDIR:Include', 'LIBDIR': 'PROGDIR:',
++        'SO': '.so', 'DESTSHARED': 'PROGDIR:Lib/lib-dynload',
++    }
++
+ def _init_posix(vars):
+     """Initialize the module as appropriate for POSIX systems."""
+     # _sysconfigdata is generated at build time, see _generate_posix_vars()
++    if 'aros' in sys.platform:
++        vars.update(_aros_build_time_vars())
++        return
+     from _sysconfigdata import build_time_vars
+     vars.update(build_time_vars)
+ 

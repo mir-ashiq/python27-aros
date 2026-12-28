@@ -1,0 +1,27 @@
+--- Lib/posixpath.py	2020-04-19 21:13:39.000000000 +0000
++++ Lib/posixpath.py	2026-12-27 00:58:46.284246549 +0000
+@@ -32,6 +32,10 @@
+ extsep = '.'
+ sep = '/'
+ pathsep = ':'
++if sys.platform == 'aros':
++    # Amiga-style paths contain ':' (the volume prefix), so the Python
++    # search path uses ';' as its delimiter on AROS (see osdefs.h).
++    pathsep = ';'
+ defpath = ':/bin:/usr/bin'
+ altsep = None
+ devnull = '/dev/null'
+@@ -51,6 +55,13 @@
+ 
+ def isabs(s):
+     """Test whether a path is absolute"""
++    if sys.platform == 'aros' and ':' in s:
++        # Amiga-style volume prefix ("VOL:..." or "VOL:dir/...") is an
++        # absolute path on AROS; do not treat it as relative to the CWD.
++        i = s.find('/')
++        j = s.find(':')
++        if i == -1 or j < i:
++            return True
+     return s.startswith('/')
+ 
+ 

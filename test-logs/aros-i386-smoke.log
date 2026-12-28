@@ -1,0 +1,7 @@
+FULL-STARTUP-OK
+SITE-IMPORTED True
+CWD RAM Disk:
+OS-NAME posix
+PREFIX Ram
+SOCKET-OK 2 1
+*** 'SYS:Python/python' returned with unfreed signal 0x10000

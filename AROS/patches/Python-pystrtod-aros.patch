@@ -1,0 +1,36 @@
+--- Python/pystrtod.c	2020-04-19 21:13:39.000000000 +0000
++++ Python/pystrtod.c	2026-12-27 10:47:00.604761785 +0000
+@@ -3,6 +3,33 @@
+ #include <Python.h>
+ #include <locale.h>
+ 
++#ifdef __AROS__
++#  if defined(PY_NO_SHORT_FLOAT_REPR)
++/* AROSC's printf-family float conversions are not C99-conformant
++ * (AROS compiler/fmtprintf/fmtprintf.c and fmtprintf_pre.c):
++ *   - %a/%A are unimplemented and print the constant "0x0.0p0";
++ *   - infinities format as "+inf" even without the '+' flag and NaN
++ *     as "NaN" (C99 requires "inf"/"-inf"/"nan");
++ *   - more than 17 significant digits of %e/%f/%g are wrong
++ *     (MINFLOATSIZE cap in fmtprintf_pre.c) - e.g. "%.30f" of 0.1
++ *     yields 0.100000000000000010000000000000.
++ * All of this is demonstrated by the AROSC printf engine harness in
++ * this port's evidence/ directory, which compiles the verbatim AROS
++ * engine on the host.  Python's bundled David Gay dtoa is
++ * self-contained, portable (i386-aros and x86_64-aros are
++ * little-endian IEEE-754), and needs nothing from libc, so the whole
++ * fallback path that would format floats through PyOS_snprintf must
++ * never be taken on AROS.  pyconfig-aros.h also defines
++ * DOUBLE_IS_LITTLE_ENDIAN_IEEE754 and does not define
++ * PY_NO_SHORT_FLOAT_REPR; this is the belt-and-braces guard.
++ */
++#    undef PY_NO_SHORT_FLOAT_REPR
++#  endif
++#  if !defined(DOUBLE_IS_LITTLE_ENDIAN_IEEE754)
++#    error "pyconfig for AROS must define DOUBLE_IS_LITTLE_ENDIAN_IEEE754 (see patches/pyconfig-aros.h)"
++#  endif
++#endif
++
+ /* Case-insensitive string match used for nan and inf detection; t should be
+    lower-case.  Returns 1 for a successful match, 0 otherwise. */
+ 

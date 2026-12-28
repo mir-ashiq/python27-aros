@@ -1,0 +1,7 @@
+build-*/
+Include/pyconfig.h
+*.pyc
+*.pyo
+__pycache__/
+*.orig
+Lib/_sysconfigdata.py

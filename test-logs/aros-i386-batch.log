@@ -1,0 +1,74 @@
+=== AROS Python 2.7.18 port verification ===
+sys.version   : 2.7.18 (default, Dec 27 2026, 07:46:39) [AROS GCC]
+sys.platform  : aros
+sys.executable: 'SYS:Python/python'
+sys.prefix    : Ram / /
+byteorder     : little
+maxunicode    : 65535
+builtins      : __builtin__,__main__,_ast,_bisect,_codecs,_collections,_csv,_functools,_heapq,_io,_json,_lsprof,_md5,_random,_sha,_sha256,_sha512,_socket,_sre,_struct,_symtable,_testcapi,_warnings,_weakref,aros,array,binascii,cPickle,cStringIO,cmath,datetime,errno,exceptions,fcntl,gc,grp,imp,itertools,marshal,math,operator,parser,posix,pwd,select,signal,strop,sys,termios,thread,time,unicodedata,zipimport,zlib
+imports-ok   : 60/61
+aros.version : AROS 51.7 arch=i386 abi=0
+socket stack  : up
+socket module: AF_INET=2 SOCK_STREAM=1 has_ipv6=False
+thread module : lock ok
+time.sleep   : 0.252s wall (ok)
+language-core: ok
+TEST test_grammar           PASS
+TEST test_opcodes           PASS
+TEST test_dict              PASS
+TEST test_list              PASS
+TEST test_int               PASS
+TEST test_long              PASS
+TEST test_bool              PASS
+TEST test_float             FAIL:TestFailed('multiple errors occurred',)
+TEST test_math              FAIL:TestFailed('multiple errors occurred',)
+TEST test_str               PASS
+TEST test_string            PASS
+TEST test_tuple             PASS
+TEST test_set               PASS
+TEST test_types             PASS
+TEST test_unpack            PASS
+TEST test_traceback         PASS
+TEST test_strftime          PASS
+TEST test_binascii          PASS
+TEST test_re                PASS
+TEST test_array             FAIL:TestFailed('multiple errors occurred',)
+TEST test_itertools         FAIL:TestFailed('Traceback (most recent call last):\n  File "Ram:Lib/test/test_itertools.py", line 376, in test_count\n    self.assertEqual(repr(count(10.25)), \'count(10.25)\')\nAssertionError: \'count(10.24999999999999)\' != \'count(10.25)\'\n',)
+TEST test_iter              PASS
+TEST test_enumerate         PASS
+TEST test_genexps           PASS
+TEST test_funcattrs         PASS
+TEST test_struct            PASS
+TEST test_tempfile          FAIL:TestFailed('multiple errors occurred',)
+TEST test_shutil            FAIL:TestFailed('multiple errors occurred',)
+TEST test_file              FAIL:TestFailed('multiple errors occurred',)
+TEST test_eof               PASS
+TEST test_compare           PASS
+TEST test_class             PASS
+TEST test_decorators        PASS
+TEST test_descrtut          PASS
+TEST test_format            PASS
+TEST test_unicode           PASS
+TEST test_codecs            FAIL:TestFailed('multiple errors occurred',)
+TEST test_xrange            PASS
+TEST test_slice             PASS
+TEST test_weakref           PASS
+TEST test_augassign         PASS
+TEST test_binop             PASS
+TEST test_hash              FAIL:TestFailed('multiple errors occurred',)
+TEST test_index             PASS
+TEST test_operator          PASS
+TEST test_bytes             PASS
+TEST test_memoryio          PASS
+TEST test_bufio             PASS
+TEST test_stringio          PASS
+TEST test_charmapcodec      PASS
+TEST test___future__        PASS
+TEST test_print             PASS
+TEST test_wsgiref           PASS
+TEST test_contains          PASS
+TEST test_isinstance        PASS
+TEST test_pow               PASS
+TEST test_minmax            FAIL:ImportError('No module named test_minmax',)
+SUMMARY: 47/57 pass
+=== END OF VERIFICATION ===

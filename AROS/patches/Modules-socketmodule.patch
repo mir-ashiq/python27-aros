@@ -1,0 +1,76 @@
+--- Modules/socketmodule.c	2020-04-19 21:13:39.000000000 +0000
++++ Modules/socketmodule.c	2026-12-26 17:13:18.000000000 +0000
+@@ -394,6 +394,20 @@
+ #define NO_DUP /* Actually it exists on NT 3.5, but what the heck... */
+ #endif
+ 
++#ifdef __AROS__
++/* AROS: sockets are bsdsocket.library descriptors, not POSIX file
++   descriptors -- closing them needs CloseSocket().  All socket calls
++   are inline stubs from <proto/bsdsocket.h> routing through SocketBase
++   (defined in Modules/arosglue.c, brought up at interpreter start and
++   again in init_socket()).  select() is #defined to WaitSelect by the
++   same header, and works on sockets only. */
++#define SOCKETCLOSE CloseSocket
++#include "aros_glue.h"
++#include <proto/bsdsocket.h>
++#include <sys/ioctl.h>   /* FIONBIO for internal_setblocking */
++#define NO_DUP /* fcntl(F_DUPFD) does not work on socket descriptors */
++#endif /* __AROS__ */
++
+ #ifdef MS_WIN32
+ #define EAFNOSUPPORT WSAEAFNOSUPPORT
+ #define snprintf _snprintf
+@@ -654,15 +668,22 @@
+ {
+ #ifndef RISCOS
+ #ifndef MS_WINDOWS
++#ifndef __AROS__
+     int delay_flag;
+ #endif
+ #endif
++#endif
+ 
+     Py_BEGIN_ALLOW_THREADS
+ #ifdef __BEOS__
+     block = !block;
+     setsockopt(s->sock_fd, SOL_SOCKET, SO_NONBLOCK,
+                (void *)(&block), sizeof(int));
++#elif defined(__AROS__)
++    /* AROS: fcntl(F_SETFL/O_NONBLOCK) is meaningless for bsdsocket
++       descriptors; use the Amiga-style IoctlSocket(FIONBIO). */
++    block = !block;
++    IoctlSocket(s->sock_fd, FIONBIO, (char *)&block);
+ #else
+ #ifndef RISCOS
+ #ifndef MS_WINDOWS
+@@ -4225,9 +4246,9 @@
+ #if defined(__APPLE__) && defined(AI_NUMERICSERV)
+     if ((flags & AI_NUMERICSERV) && (pptr == NULL || (pptr[0] == '0' && pptr[1] == 0))) {
+         /* On OSX upto at least OSX 10.8 getaddrinfo crashes
+-	 * if AI_NUMERICSERV is set and the servname is NULL or "0".
+-	 * This workaround avoids a segfault in libsystem.
+-	 */
++         * if AI_NUMERICSERV is set and the servname is NULL or "0".
++         * This workaround avoids a segfault in libsystem.
++         */
+         pptr = "00";
+     }
+ #endif
+@@ -4618,6 +4639,16 @@
+ {
+     PyObject *m, *has_ipv6;
+ 
++#ifdef __AROS__
++    /* bsdsocket.library must be open before any inline stub is used. */
++    if (PyAROS_NetInit() != 0) {
++        PyErr_SetString(PyExc_ImportError,
++                        "socket: bsdsocket.library is not available "
++                        "(no network stack running)");
++        return;
++    }
++#endif
++
+     if (!os_init())
+         return;
+ 

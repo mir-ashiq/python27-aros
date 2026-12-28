@@ -1,0 +1,148 @@
+# AROS Python 2.7 port -- automated verification batch.  (VM remaster edition)
+# Logs to stdout (redirected to the serial console by User-Startup) and,
+# if possible, to PYWORK:py-verify.log.  Every line is flushed so a hang
+# still leaves partial results.
+import sys
+import time
+
+LOG = None
+try:
+    LOG = open("PYWORK:py-verify.log", "w")
+except Exception as e:
+    sys.stderr.write("PYWORK log unavailable: %r\n" % (e,))
+
+def log(s):
+    print s
+    sys.stdout.flush()
+    if LOG:
+        LOG.write(s + "\n")
+        LOG.flush()
+
+log("=== AROS Python 2.7.18 port verification ===")
+log("sys.version   : %s" % sys.version)
+log("sys.platform  : %s" % sys.platform)
+log("sys.executable: %s" % repr(sys.executable))
+log("sys.prefix    : %s / %s" % (sys.prefix, sys.exec_prefix))
+log("byteorder     : %s" % sys.byteorder)
+log("maxunicode    : %d" % sys.maxunicode)
+
+builtins = ",".join(sys.builtin_module_names)
+log("builtins      : %s" % builtins)
+
+# --- import smoke over every static module of the port --------------------
+mods = ["array", "binascii", "cPickle", "cmath", "_collections", "_csv",
+        "datetime", "errno", "fcntl", "_functools", "grp", "heapq",
+        "itertools", "_json", "_lsprof", "math", "md5", "operator",
+        "parser", "pwd", "_random", "_sha", "_sha256", "_sha512",
+        "_socket", "select", "_struct", "strop", "termios", "thread",
+        "time", "unicodedata", "_weakref", "zlib", "aros",
+        "_io", "_bisect", "_codecs", "_sre", "_symtable", "_testcapi",
+        "_warnings", "gc", "marshal", "imp", "zipimport", "signal",
+        "posix", "string", "re", "os", "io", "codecs", "locale",
+        "collections", "functools", "weakref", "json", "csv",
+        "subprocess_check"]
+ok, bad = [], []
+for m in mods:
+    if m == "subprocess_check":
+        continue
+    try:
+        __import__(m)
+        ok.append(m)
+    except Exception as e:
+        bad.append("%s:%r" % (m, e))
+log("imports-ok   : %d/%d" % (len(ok), len(mods) - 1))
+if bad:
+    log("imports-fail : %s" % " ".join(bad))
+
+# --- AROS-specific runtime facts --------------------------------------------
+try:
+    import aros
+    log("aros.version : %s arch=%s abi=%d" % (aros.version(), aros.arch, aros.abiversion))
+    log("socket stack  : %s" % ("up" if aros.socket_library() else "absent"))
+except Exception as e:
+    log("aros module   : %r" % (e,))
+
+try:
+    import socket
+    log("socket module: AF_INET=%d SOCK_STREAM=%d has_ipv6=%s" % (
+        socket.AF_INET, socket.SOCK_STREAM, socket.has_ipv6))
+except Exception as e:
+    log("socket module : %r" % (e,))
+
+try:
+    import thread
+    lock = thread.allocate_lock()
+    lock.acquire()
+    lock.release()
+    log("thread module : lock ok")
+except Exception as e:
+    log("thread module : %r" % (e,))
+
+try:
+    t0 = time.time()
+    time.sleep(0.25)
+    log("time.sleep   : %.3fs wall (ok)" % (time.time() - t0))
+except Exception as e:
+    log("time.sleep   : %r" % (e,))
+
+# --- tiny language checks ---------------------------------------------------
+assert 2 ** 64 == 18446744073709551616L
+assert "hello" + "world" == "helloworld"
+assert list(xrange(5)) == [0, 1, 2, 3, 4]
+assert sum(i * i for i in xrange(10)) == 285
+assert len(u"aros-unicode") == 12
+assert sorted(u"cba") == [u"a", u"b", u"c"]
+log("language-core: ok")
+
+# --- run the quick unit-test batch ------------------------------------------
+try:
+    import unittest
+    from test import test_support
+    print "TEST-KIT-IMPORTED"
+    sys.stdout.flush()
+except Exception as e:
+    print "TEST-KIT-IMPORT-FAIL", repr(e)
+    import traceback
+    traceback.print_exc(file=sys.stdout)
+    sys.stdout.flush()
+    raise SystemExit(1)
+
+# Test names verified against the pristine 2.7.18 Lib/test/ listing
+# (test_sre/test_stringmap/test_range/test_zip/test_map/test_filter/
+#  test_hexoct/test_pep261 do not exist in 2.7.18 and were dropped).
+QUICK_TESTS = [
+    "test_grammar", "test_opcodes", "test_dict", "test_list", "test_int",
+    "test_long", "test_bool", "test_float", "test_math", "test_str",
+    "test_string", "test_tuple", "test_set", "test_types", "test_unpack",
+    "test_exceptions", "test_traceback", "test_strftime", "test_binascii",
+    "test_re", "test_array", "test_itertools", "test_iter",
+    "test_enumerate", "test_genexps", "test_funcattrs", "test_struct",
+    "test_tempfile", "test_shutil", "test_file", "test_eof", "test_compare",
+    "test_class", "test_decorators", "test_descrtut", "test_format",
+    "test_unicode", "test_codecs", "test_xrange", "test_slice",
+    "test_weakref", "test_augassign", "test_binop", "test_hash",
+    "test_index", "test_operator", "test_bytes",
+    "test_memoryio", "test_bufio", "test_stringio",
+    "test_charmapcodec", "test___future__", "test_print", "test_wsgiref",
+    "test_contains", "test_isinstance", "test_pow", "test_minmax",
+]
+
+results = {}
+for t in QUICK_TESTS:
+    try:
+        mod = __import__("test.%s" % t, fromlist=[t])
+        fn = getattr(mod, "test_main", None)
+        if fn is None:
+            results[t] = "NO-MAIN"
+            continue
+        fn()
+        results[t] = "PASS"
+    except Exception as e:
+        results[t] = "FAIL:%r" % (e,)
+    log("TEST %-22s %s" % (t, results[t]))
+
+npass = sum(1 for v in results.values() if v == "PASS")
+log("SUMMARY: %d/%d pass" % (npass, len(results)))
+log("=== END OF VERIFICATION ===")
+if LOG:
+    LOG.close()

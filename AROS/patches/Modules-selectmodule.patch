@@ -1,0 +1,38 @@
+--- Modules/selectmodule.c	2020-04-19 21:13:39.000000000 +0000
++++ Modules/selectmodule.c	2026-12-26 17:05:13.000000000 +0000
+@@ -57,6 +57,19 @@
+ #  endif
+ #endif
+ 
++#ifdef __AROS__
++/* AROS: select() exists only as bsdsocket.library's WaitSelect (the
++   <proto/bsdsocket.h> header maps select() onto WaitSelect).  It is
++   valid for SOCKET descriptors only; regular file descriptors are not
++   selectable on AROS, so we expose the module exactly like the Win32
++   socket-only select, returning EBADF-style errors for non-sockets.
++   The library base SocketBase is defined by Modules/arosglue.c and is
++   brought up by initselect()/the interpreter itself. */
++#  include <proto/bsdsocket.h>
++#  include "aros_glue.h"
++#  define SOCKET int
++#endif /* __AROS__ */
++
+ static PyObject *SelectError;
+ 
+ /* list of Python objects and their file descriptor */
+@@ -1847,6 +1860,15 @@
+ initselect(void)
+ {
+     PyObject *m;
++#ifdef __AROS__
++    /* AROS: select() is bsdsocket's WaitSelect; make sure the library is
++       open before any call goes through. */
++    if (PyAROS_NetInit() != 0) {
++        /* no network stack: the module exists, calls will fail at
++           runtime with a clear error rather than crashing. */
++        PyErr_Clear();
++    }
++#endif
+     m = Py_InitModule3("select", select_methods, module_doc);
+     if (m == NULL)
+         return;

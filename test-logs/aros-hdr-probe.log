@@ -1,0 +1,68 @@
+OK      sigaction
+MISSING siginterrupt
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:17: error: implicit declaration of function 'siginterrupt' [-Wimplicit-function-declaration] |     2 | int ma
+OK      stat_fields
+OK      stat_blksize
+OK      stat_flags
+OK      tm_zone
+OK      tzname
+OK      timezone_var
+OK      daylight_var
+OK      utimbuf
+OK      utsname
+OK      fd_set
+MISSING poll
+       -> /tmp/hp.c:1:10: fatal error: poll.h: No such file or directory |     1 | #include <poll.h> |       |          ^~~~~~~~ | compilation terminated. | 
+OK      fcntl_lock
+OK      flock
+OK      environ
+OK      pathconf
+OK      passwd
+OK      group
+OK      sockproto
+OK      addrinfo
+OK      ni_flags
+OK      tcpopts
+MISSING in6
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:54: error: 'AF_INET6' undeclared (first use in this function) |     2 | int main(void){ struct sockaddr_in6 s
+OK      socklen
+MISSING syslog
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:48: error: implicit declaration of function 'syslog' [-Wimplicit-function-declaration] |     2 | int main(voi
+OK      termios
+OK      resource
+OK      rusage
+MISSING mman
+       -> /tmp/hp.c:1:10: fatal error: sys/mman.h: No such file or directory |     1 | #include <sys/mman.h> |       |          ^~~~~~~~~~~~ | compilation terminated.
+MISSING ucontext
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:31: error: implicit declaration of function 'getcontext' [-Wimplicit-function-declaration] |     2 | int main
+OK      sigaltstack
+MISSING cuserid
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:29: error: implicit declaration of function 'cuserid' [-Wimplicit-function-declaration] |     2 | int main(vo
+MISSING confstr
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:29: error: implicit declaration of function 'confstr' [-Wimplicit-function-declaration] |     2 | int main(vo
+MISSING dirsiz
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:36: error: 'struct dirent' has no member named 'd_namlen'; did you mean 'd_name'? |     2 | int main(void){ s
+OK      langinfo
+OK      sched_yield
+OK      semaphore
+MISSING makedev
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:24: error: implicit declaration of function 'makedev' [-Wimplicit-function-declaration] |     2 | int main(vo
+OK      iso646
+OK      wcwidth
+OK      inttypes
+OK      stdint
+OK      waitmacros
+OK      getpwuid_decl
+OK      getgrgid_decl
+OK      getpwnam_decl
+OK      ftruncate_decl
+OK      symlink_decl
+OK      readlink_decl
+MISSING lockf_decl
+       -> /tmp/hp.c: In function 'main': | /tmp/hp.c:2:17: error: implicit declaration of function 'lockf' [-Wimplicit-function-declaration] |     2 | int main(void
+OK      clock_gettime_decl
+OK      strptime_decl
+OK      posix_fadvise
+OK      dirfd
+
+OK: 44  MISSING: 11

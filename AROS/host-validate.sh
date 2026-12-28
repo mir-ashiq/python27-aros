@@ -1,4 +1,10 @@
 #!/bin/sh
+# Copyright (C) 2026 mir-ashiq. All rights reserved.
+#
+# AROS-specific code of the python27-aros port. Released under the
+# AROS Public License (APL) 1.1 -- see LICENSE-AROS at the repository
+# root. The CPython-derived portions of this tree remain under the
+# Python Software Foundation license (see LICENSE).
 # host-validate.sh — host-side validation of the port tree.
 #
 # Runs from the repository root (the patched CPython tree) and proves:

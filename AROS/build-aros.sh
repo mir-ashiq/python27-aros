@@ -1,4 +1,10 @@
 #!/bin/bash
+# Copyright (C) 2026 mir-ashiq. All rights reserved.
+#
+# AROS-specific code of the python27-aros port. Released under the
+# AROS Public License (APL) 1.1 -- see LICENSE-AROS at the repository
+# root. The CPython-derived portions of this tree remain under the
+# Python Software Foundation license (see LICENSE).
 # AROS/build-aros.sh -- build driver for the Python 2.7.18 AROS port.
 #
 # Installs the hand-written pyconfig and invokes AROS/Makefile.aros for

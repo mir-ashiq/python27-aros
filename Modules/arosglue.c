@@ -1,3 +1,10 @@
+/* Copyright (C) 2026 mir-ashiq. All rights reserved.
+ *
+ * AROS-specific code of the python27-aros port. Released under the
+ * AROS Public License (APL) 1.1 -- see LICENSE-AROS at the repository
+ * root. The CPython-derived portions of this tree remain under the
+ * Python Software Foundation license (see LICENSE).
+ */
 /* AROS glue for the Python 2.7 port ------------------------------------
  * Owns the Amiga-style library bases Python touches (bsdsocket.library)
  * and nothing else. See Modules/aros_glue.h for the contract.

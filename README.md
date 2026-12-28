@@ -119,3 +119,13 @@ The live Python 3.13.5 AROS port in `aros-development-team/contrib`
 (`development/python/`) independently corroborates the module
 exclusion philosophy (no fork-dependent modules, static-only); this
 repo's `mmakefile.src` is modelled on that one.
+
+## Licensing
+
+The CPython-derived code in this tree is under the Python Software
+Foundation license (see `LICENSE`), unchanged. The AROS-specific code
+of the port -- `Modules/arosglue.c`, `Modules/aros_glue.h`,
+`Modules/arosmodule.c`, `Modules/config-aros.c`, the `AROS/` build
+files, and `mmakefile.src` -- is released under the AROS Public
+License (APL) 1.1 (see `LICENSE-AROS`), as required by the
+Power2People bounty terms.

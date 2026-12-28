@@ -1,3 +1,10 @@
+/* Copyright (C) 2026 mir-ashiq. All rights reserved.
+ *
+ * AROS-specific code of the python27-aros port. Released under the
+ * AROS Public License (APL) 1.1 -- see LICENSE-AROS at the repository
+ * root. The CPython-derived portions of this tree remain under the
+ * Python Software Foundation license (see LICENSE).
+ */
 /* config-aros.c -- static module table for the AROS port of Python 2.7.18
  *
  * This is the AROS equivalent of the Modules/config.c that makesetup

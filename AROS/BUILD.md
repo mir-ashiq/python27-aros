@@ -12,7 +12,7 @@ recipe that produced the shipped binaries.
                             Modules/config-aros.c)
   AROS/Makefile.aros        build description (no autoconf used)
   AROS/build-aros.sh         driver: installs pyconfig, invokes make
-  AROS/mmakefile.src        AROS contrib integration
+  mmakefile.src            AROS contrib integration (contrib-tree entry point)
   AROS/patches/*.patch      the 17 unified diffs vs pristine 2.7.18
   AROS/autorun.py           automated verification batch (writes
                             PYWORK:py-verify.log)
